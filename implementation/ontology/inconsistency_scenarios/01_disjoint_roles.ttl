@@ -1,0 +1,8 @@
+@prefix hkg: <http://himalkg.org/ontology#> .
+@prefix mem: <http://himalkg.org/resource/membership/> .
+
+# Scenario 1 - disjoint role classes.
+# A membership typed both as hired staff and as expedition leader violates
+#   AllDisjointClasses(LeaderMembership ClimberMembership HiredMembership SupportMembership).
+# Expected: ontology INCONSISTENT.
+mem:EVER19107-3 a hkg:LeaderMembership .

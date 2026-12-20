@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import hbar %}
+{% block title %}Agencies{% endblock %}
+{% block content %}
+<h1>Agencies</h1>
+<p class="sub">Which outfitters run the most expeditions, and how often do their teams summit or lose someone?
+  "Successful" and "fatal" are the inferred classes <code>hkg:SuccessfulExpedition</code> and <code>hkg:FatalExpedition</code>.</p>
+
+<form class="filters" method="get">
+  <label>Season
+    <select name="season">
+      <option value="" {{ 'selected' if not season }}>All</option>
+      {% for s in ["Spring", "Autumn", "Winter"] %}<option {{ 'selected' if season == s }}>{{ s }}</option>{% endfor %}
+    </select></label>
+  <label>Minimum expeditions <input type="number" name="min" value="{{ minimum }}" min="1" max="200" style="width:80px"></label>
+  <button type="submit">Apply</button>
+</form>
+
+{% if rows %}
+<div class="grid2">
+  <div class="card"><h2>Success rate (top 15 by volume)</h2>
+    {{ hbar(rows[:15], "agency", "succ_pct", fmt="{:.0f}", unit=" %", caption="Agency success rate") }}</div>
+  <div class="card"><h2>Share of expeditions with a death (top 15 by volume)</h2>
+    {{ hbar(rows[:15], "agency", "fatal_pct", fmt="{:.1f}", unit=" %", caption="Agency fatality share") }}</div>
+</div>
+<div class="card scroll">
+  <table>
+    <thead><tr><th>Agency</th><th class="num">Expeditions</th><th class="num">Successful</th><th class="num">Success rate</th>
+      <th class="num">Fatal</th><th class="num">Individual summits</th></tr></thead>
+    <tbody>{% for r in rows %}
+      <tr><td><a href="{{ r.href }}">{{ r.agency }}</a></td><td class="num">{{ r.exp }}</td><td class="num">{{ r.succ }}</td>
+        <td class="num">{{ "%.0f"|format(r.succ_pct) }} %</td><td class="num">{{ r.fatal }}</td><td class="num">{{ "{:,}".format(r.summits) }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+</div>
+{% else %}<p class="muted">No agency matches these filters.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# working files of the pipeline
+implementation/output/.reasoner_chunks/
+implementation/output/.query_log.txt
+
+# not ours to redistribute / duplicates / editor junk
+KRR_Project_Fall2026.pdf
+archive.zip
+~$*

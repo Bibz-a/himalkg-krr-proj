@@ -1,0 +1,28 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix hkg: <http://himalkg.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://himalkg.org/resource/linkset/dbpedia> a void:Linkset ;
+    void:linkPredicate owl:sameAs ;
+    void:objectsTarget <http://dbpedia.org/> ;
+    void:subjectsTarget <http://himalkg.org/resource/dataset> ;
+    void:triples 328 .
+
+<http://himalkg.org/resource/linkset/wikidata> a void:Linkset ;
+    void:linkPredicate owl:sameAs ;
+    void:objectsTarget <http://www.wikidata.org/> ;
+    void:subjectsTarget <http://himalkg.org/resource/dataset> ;
+    void:triples 409 .
+
+<http://himalkg.org/resource/dataset> a void:Dataset ;
+    dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/> ;
+    dcterms:source <https://www.kaggle.com/datasets/siddharth0935/himalayan-expeditions> ;
+    dcterms:title "HimalKG: Himalayan Expeditions Knowledge Graph"@en ;
+    void:sparqlEndpoint <http://localhost:5000/sparql> ;
+    void:subset <http://himalkg.org/resource/linkset/dbpedia>,
+        <http://himalkg.org/resource/linkset/wikidata> ;
+    void:uriSpace "http://himalkg.org/resource/" ;
+    void:vocabulary hkg: .
+

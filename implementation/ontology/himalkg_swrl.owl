@@ -1,0 +1,819 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://himalkg.org/ontology"
+         xmlns="http://himalkg.org/ontology#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+         xmlns:term="http://purl.org/dc/terms/">
+
+<owl:Ontology rdf:about="http://himalkg.org/ontology">
+  <term:source rdf:resource="https://www.kaggle.com/datasets/siddharth0935/himalayan-expeditions"/>
+  <term:license rdf:resource="http://creativecommons.org/publicdomain/zero/1.0"/>
+  <term:title xml:lang="en">HimalKG: Himalayan Expeditions Ontology</term:title>
+  <term:description xml:lang="en">Ontology for expeditions to Nepal's eight-thousand-metre peaks, built from the Himalayan Database (Kaggle CSV export). Models expeditions, peaks, routes, agencies, people and their per-expedition memberships, with defined classes for success, fatality, winter, commercial, oxygenless and staff categories.</term:description>
+  <term:creator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Maimoona Saboor (2024270)</term:creator>
+  <term:creator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Labiba Ahmad (2024260)</term:creator>
+  <owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.0</owl:versionInfo>
+  <rdfs:comment xml:lang="en">AI311 Knowledge Representation and Problem Solving, Fall 2026.</rdfs:comment>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#climbedFrom">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Expedition"/>
+  <rdfs:range rdf:resource="#Country"/>
+  <rdfs:label xml:lang="en">climbed from</rdfs:label>
+  <rdfs:comment xml:lang="en">Host country of the expedition's permit, i.e. the side the peak was climbed from (Nepal or China). Kept separate from hasHostCountry because it relates an expedition, not a peak.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#diedOf">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Membership"/>
+  <rdfs:range rdf:resource="#DeathCause"/>
+  <rdfs:label xml:lang="en">died of</rdfs:label>
+  <rdfs:comment xml:lang="en">Primary cause of death.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasMembership">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Expedition"/>
+  <rdfs:range rdf:resource="#Membership"/>
+  <owl:inverseOf rdf:resource="#membershipOf"/>
+  <rdfs:label xml:lang="en">has membership</rdfs:label>
+  <rdfs:comment xml:lang="en">Inverse functional: a membership belongs to at most one expedition.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#citizenOf">
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="#Country"/>
+  <rdfs:label xml:lang="en">citizen of</rdfs:label>
+  <rdfs:comment xml:lang="en">Not functional: dual citizenships (e.g. Turkey/USA) are recorded.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#ofPerson">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Membership"/>
+  <rdfs:range rdf:resource="#Person"/>
+  <rdfs:label xml:lang="en">of person</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#membershipOf">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Membership"/>
+  <rdfs:range rdf:resource="#Expedition"/>
+  <rdfs:label xml:lang="en">membership of</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#inSeason">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Expedition"/>
+  <rdfs:range rdf:resource="#Season"/>
+  <rdfs:label xml:lang="en">in season</rdfs:label>
+  <rdfs:comment xml:lang="en">Season of the expedition. Functional.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#routeOn">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Route"/>
+  <rdfs:range rdf:resource="#Peak"/>
+  <rdfs:label xml:lang="en">route on</rdfs:label>
+  <rdfs:comment xml:lang="en">The peak a route climbs. Functional.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#inHimal">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Peak"/>
+  <rdfs:range rdf:resource="#Himal"/>
+  <rdfs:label xml:lang="en">in himal</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#onPeak">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Expedition"/>
+  <rdfs:range rdf:resource="#Peak"/>
+  <rdfs:label xml:lang="en">on peak</rdfs:label>
+  <rdfs:comment xml:lang="en">The peak an expedition attempted. Functional.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#followsRoute">
+  <rdfs:domain rdf:resource="#Expedition"/>
+  <rdfs:range rdf:resource="#Route"/>
+  <rdfs:label xml:lang="en">follows route</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#organisedBy">
+  <rdfs:domain rdf:resource="#Expedition"/>
+  <rdfs:range rdf:resource="#Agency"/>
+  <rdfs:label xml:lang="en">organised by</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasSummited">
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="#Peak"/>
+  <rdfs:label xml:lang="en">has summited</rdfs:label>
+  <rdfs:comment xml:lang="en">Derived by the SWRL rule SummitMembership(?m) ^ ofPerson(?m,?p) ^ membershipOf(?m,?e) ^ onPeak(?e,?k) -&gt; hasSummited(?p,?k). Not asserted in the data.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#terminatedBy">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Expedition"/>
+  <rdfs:range rdf:resource="#TerminationReason"/>
+  <rdfs:label xml:lang="en">terminated by</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasHostCountry">
+  <rdfs:domain rdf:resource="#Peak"/>
+  <rdfs:range rdf:resource="#Country"/>
+  <rdfs:label xml:lang="en">has host country</rdfs:label>
+  <rdfs:comment xml:lang="en">Country in whose territory (or on whose border) the peak lies.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#heightM">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Peak"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">height (m)</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#highpointM">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Expedition"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">high point (m)</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#birthYear">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">birth year</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#totalDays">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Expedition"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">total days</rdfs:label>
+  <rdfs:comment xml:lang="en">Days from base camp to termination.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#summitDate">
+  <rdfs:domain rdf:resource="#Membership"/>
+  <rdfs:label xml:lang="en">summit date</rdfs:label>
+  <rdfs:comment xml:lang="en">Date of the member's first summit, as an xsd:date literal. No rdfs:range is declared because xsd:date is not in the OWL 2 datatype map and would make OWL 2 reasoners (HermiT) reject the ontology.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#roleTitle">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Membership"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">role title</rdfs:label>
+  <rdfs:comment xml:lang="en">Original free-text status from the source (e.g. 'H-A Worker'), kept for provenance.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#peakCode">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Peak"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">peak code</rdfs:label>
+  <rdfs:comment xml:lang="en">Himalayan Database peak ID, e.g. EVER.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#routeName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Route"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">route name</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#firstAscentYear">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Peak"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">first ascent year</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#usedOxygen">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Membership"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  <rdfs:label xml:lang="en">used oxygen</rdfs:label>
+  <rdfs:comment xml:lang="en">Asserted only when the source states it (mo2used / mo2none). Absent = unknown.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#year">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Expedition"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">year</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#deathHeightM">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Membership"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">death height (m)</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#name">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:subPropertyOf rdf:resource="http://xmlns.com/foaf/0.1/name"/>
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">name</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="http://xmlns.com/foaf/0.1/name"/>
+
+<owl:DatatypeProperty rdf:about="#expId">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Expedition"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">expedition ID</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#summited">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Membership"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  <rdfs:label xml:lang="en">summited</rdfs:label>
+  <rdfs:comment xml:lang="en">TRUE if the member reached the main summit (disproved claims count as FALSE). Functional, which is what makes the NonSummitMembership complement provable.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#onCommercialRoute">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Expedition"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  <rdfs:label xml:lang="en">on commercial route</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#sex">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Person"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">sex</rdfs:label>
+  <rdfs:comment xml:lang="en">M, F or X as recorded.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/source"/>
+
+<owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+
+<owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/creator"/>
+
+<owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#altLabel"/>
+
+<owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#closeMatch"/>
+
+<owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+
+<owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/description"/>
+
+<owl:Class rdf:about="#Membership">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#ofPerson"/>
+      <owl:onClass rdf:resource="#Person"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#membershipOf"/>
+      <owl:onClass rdf:resource="#Expedition"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Membership</rdfs:label>
+  <rdfs:comment xml:lang="en">Reification of one person's participation in one expedition (one row of members.csv). Carries the per-expedition facts: role, summit, oxygen, death.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Person">
+  <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+  <rdfs:label xml:lang="en">Person</rdfs:label>
+  <rdfs:comment xml:lang="en">A human being who took part in one or more expeditions. Identified by cleaned name + year of birth.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Expedition">
+  <rdfs:subClassOf rdf:resource="https://schema.org/Event"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#onPeak"/>
+      <owl:onClass rdf:resource="#Peak"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#inSeason"/>
+      <owl:onClass rdf:resource="#Season"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Expedition</rdfs:label>
+  <rdfs:comment xml:lang="en">One team's permitted attempt on one peak in one season (one row of exped.csv).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Country">
+  <rdfs:subClassOf rdf:resource="https://schema.org/Country"/>
+  <rdfs:label xml:lang="en">Country</rdfs:label>
+  <rdfs:comment xml:lang="en">A country, as citizenship of a person, host of a peak, or permit-issuing side of an expedition.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#WinterExpedition">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Expedition"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#inSeason"/>
+          <owl:hasValue rdf:resource="#Winter"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Winter expedition</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined: an expedition in the Winter season.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Peak">
+  <rdfs:subClassOf rdf:resource="http://dbpedia.org/ontology/Mountain"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasHostCountry"/>
+      <owl:someValuesFrom rdf:resource="#Country"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Peak</rdfs:label>
+  <rdfs:comment xml:lang="en">A summit listed in the Himalayan Database (one row of peaks.csv).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#DeathCause">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:oneOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#AMS"/>
+        <rdf:Description rdf:about="#Avalanche"/>
+        <rdf:Description rdf:about="#Fall"/>
+        <rdf:Description rdf:about="#Exhaustion"/>
+        <rdf:Description rdf:about="#Illness"/>
+        <rdf:Description rdf:about="#Disappearance"/>
+        <rdf:Description rdf:about="#Exposure"/>
+        <rdf:Description rdf:about="#Crevasse"/>
+        <rdf:Description rdf:about="#IcefallCollapse"/>
+        <rdf:Description rdf:about="#FallingRockIce"/>
+        <rdf:Description rdf:about="#OtherCause"/>
+      </owl:oneOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Death cause</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined (enumeration): the eleven primary causes of death used by the Himalayan Database.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#OxygenlessSummit">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#SummitMembership"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#usedOxygen"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Oxygenless summit</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined (intersection): a summit made with usedOxygen explicitly false. Members with unknown oxygen use are, correctly, not classified.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#SupportMembership">
+  <rdfs:subClassOf rdf:resource="#Membership"/>
+  <rdfs:label xml:lang="en">Support membership</rdfs:label>
+  <rdfs:comment xml:lang="en">Non-hired member in a support role: doctor, cameraman, base-camp manager, cook, etc.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#DeceasedMembership">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Membership"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#diedOf"/>
+          <owl:someValuesFrom rdf:resource="#DeathCause"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Deceased membership</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined (range restriction): a membership during which the person died of some death cause.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#StaffMembership">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#HiredMembership"/>
+        <rdf:Description rdf:about="#SupportMembership"/>
+      </owl:unionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Staff membership</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined (union): hired or support personnel.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="http://dbpedia.org/ontology/Mountain">
+  <rdfs:label xml:lang="en">Mountain (DBpedia ontology)</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="https://schema.org/Country">
+  <rdfs:label xml:lang="en">Country (schema.org)</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Route">
+  <rdfs:label xml:lang="en">Route</rdfs:label>
+  <rdfs:comment xml:lang="en">A named climbing route on a specific peak (e.g. S Col-SE Ridge on Everest).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Season">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:oneOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Spring"/>
+        <rdf:Description rdf:about="#Summer"/>
+        <rdf:Description rdf:about="#Autumn"/>
+        <rdf:Description rdf:about="#Winter"/>
+      </owl:oneOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Season</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined (enumeration): the four Himalayan climbing seasons.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#SuccessfulExpedition">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Expedition"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasMembership"/>
+          <owl:someValuesFrom rdf:resource="#SummitMembership"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Successful expedition</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined: an expedition with at least one member who reached the main summit.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#SummitMembership">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Membership"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#summited"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Summit membership</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined: a membership whose person reached the main summit.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Himal">
+  <rdfs:label xml:lang="en">Himal</rdfs:label>
+  <rdfs:comment xml:lang="en">A Himalayan mountain range / sub-range used by the Himalayan Database to group peaks.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Agency">
+  <rdfs:subClassOf rdf:resource="https://schema.org/Organization"/>
+  <rdfs:label xml:lang="en">Agency</rdfs:label>
+  <rdfs:comment xml:lang="en">Trekking / expedition agency that organises an expedition.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="https://schema.org/Organization">
+  <rdfs:label xml:lang="en">Organization (schema.org)</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="https://schema.org/Event">
+  <rdfs:label xml:lang="en">Event (schema.org)</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#LeaderMembership">
+  <rdfs:subClassOf rdf:resource="#Membership"/>
+  <rdfs:label xml:lang="en">Leader membership</rdfs:label>
+  <rdfs:comment xml:lang="en">Expedition leader, co-leader or deputy leader (not hired).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#TransborderPeak">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Peak"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasHostCountry"/>
+          <owl:onClass rdf:resource="#Country"/>
+          <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Transborder peak</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined (cardinality restriction): a peak hosted by at least two distinct countries. Requires the country individuals to be declared owl:AllDifferent, because OWL makes no unique-name assumption.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#CommercialExpedition">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Expedition"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#onCommercialRoute"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Commercial expedition</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined: an expedition flagged as climbing on a commercial route (comrte = TRUE).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="http://xmlns.com/foaf/0.1/Person">
+  <rdfs:label xml:lang="en">Person (FOAF)</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#TerminationReason">
+  <rdfs:label xml:lang="en">Termination reason</rdfs:label>
+  <rdfs:comment xml:lang="en">The primary reason an expedition ended (success, weather, conditions, illness, ...).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ClimberMembership">
+  <rdfs:subClassOf rdf:resource="#Membership"/>
+  <rdfs:label xml:lang="en">Climber membership</rdfs:label>
+  <rdfs:comment xml:lang="en">A regular, non-hired, non-leading climbing member.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#NonSummitMembership">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Membership"/>
+        <owl:Class>
+          <owl:complementOf rdf:resource="#SummitMembership"/>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Non-summit membership</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined (complement): a membership that is not a summit membership. Because summited is functional, an explicit summited = false lets the reasoner prove membership here despite the open-world assumption.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#HiredMembership">
+  <rdfs:subClassOf rdf:resource="#Membership"/>
+  <rdfs:label xml:lang="en">Hired membership</rdfs:label>
+  <rdfs:comment xml:lang="en">Hired high-altitude personnel (e.g. H-A workers, sirdars, guides employed by the expedition).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#EightThousander">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Peak"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#heightM"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8000</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Eight-thousander</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined (datatype facet restriction): a peak whose height is at least 8000 m.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#FatalExpedition">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Expedition"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasMembership"/>
+          <owl:someValuesFrom rdf:resource="#DeceasedMembership"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Fatal expedition</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined: an expedition on which at least one member (hired or not) died.</rdfs:comment>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Crevasse">
+  <rdf:type rdf:resource="#DeathCause"/>
+  <rdfs:label xml:lang="en">Crevasse</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Fall">
+  <rdf:type rdf:resource="#DeathCause"/>
+  <rdfs:label xml:lang="en">Fall</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AMS">
+  <rdf:type rdf:resource="#DeathCause"/>
+  <rdfs:label xml:lang="en">Acute mountain sickness</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Autumn">
+  <rdf:type rdf:resource="#Season"/>
+  <rdfs:label xml:lang="en">Autumn</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Summer">
+  <rdf:type rdf:resource="#Season"/>
+  <rdfs:label xml:lang="en">Summer</rdfs:label>
+  <rdfs:comment xml:lang="en">Monsoon season. No expeditions in the 2015-2024 eight-thousander subset, but kept so the enumeration is complete.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Disappearance">
+  <rdf:type rdf:resource="#DeathCause"/>
+  <rdfs:label xml:lang="en">Disappearance (unexplained)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OtherCause">
+  <rdf:type rdf:resource="#DeathCause"/>
+  <rdfs:label xml:lang="en">Other</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Winter">
+  <rdf:type rdf:resource="#Season"/>
+  <rdfs:label xml:lang="en">Winter</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Illness">
+  <rdf:type rdf:resource="#DeathCause"/>
+  <rdfs:label xml:lang="en">Illness (non-AMS)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#IcefallCollapse">
+  <rdf:type rdf:resource="#DeathCause"/>
+  <rdfs:label xml:lang="en">Icefall collapse</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Spring">
+  <rdf:type rdf:resource="#Season"/>
+  <rdfs:label xml:lang="en">Spring</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Avalanche">
+  <rdf:type rdf:resource="#DeathCause"/>
+  <rdfs:label xml:lang="en">Avalanche</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FallingRockIce">
+  <rdf:type rdf:resource="#DeathCause"/>
+  <rdfs:label xml:lang="en">Falling rock / ice</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Exposure">
+  <rdf:type rdf:resource="#DeathCause"/>
+  <rdfs:label xml:lang="en">Exposure / frostbite</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Exhaustion">
+  <rdf:type rdf:resource="#DeathCause"/>
+  <rdfs:label xml:lang="en">Exhaustion</rdfs:label>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#m"/>
+
+<swrl:Variable rdf:about="urn:swrl#p"/>
+
+<swrl:Variable rdf:about="urn:swrl#e"/>
+
+<swrl:Variable rdf:about="urn:swrl#k"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#SummitMembership"/>
+          <swrl:argument1 rdf:resource="urn:swrl#m"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#ofPerson"/>
+              <swrl:argument1 rdf:resource="urn:swrl#m"/>
+              <swrl:argument2 rdf:resource="urn:swrl#p"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#membershipOf"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#m"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#e"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#onPeak"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#k"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#hasSummited"/>
+          <swrl:argument1 rdf:resource="urn:swrl#p"/>
+          <swrl:argument2 rdf:resource="urn:swrl#k"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Spring"/>
+    <rdf:Description rdf:about="#Summer"/>
+    <rdf:Description rdf:about="#Autumn"/>
+    <rdf:Description rdf:about="#Winter"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Expedition"/>
+    <rdf:Description rdf:about="#Peak"/>
+    <rdf:Description rdf:about="#Himal"/>
+    <rdf:Description rdf:about="#Route"/>
+    <rdf:Description rdf:about="#Country"/>
+    <rdf:Description rdf:about="#Person"/>
+    <rdf:Description rdf:about="#Membership"/>
+    <rdf:Description rdf:about="#Agency"/>
+    <rdf:Description rdf:about="#Season"/>
+    <rdf:Description rdf:about="#DeathCause"/>
+    <rdf:Description rdf:about="#TerminationReason"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#LeaderMembership"/>
+    <rdf:Description rdf:about="#ClimberMembership"/>
+    <rdf:Description rdf:about="#HiredMembership"/>
+    <rdf:Description rdf:about="#SupportMembership"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#AMS"/>
+    <rdf:Description rdf:about="#Avalanche"/>
+    <rdf:Description rdf:about="#Fall"/>
+    <rdf:Description rdf:about="#Exhaustion"/>
+    <rdf:Description rdf:about="#Illness"/>
+    <rdf:Description rdf:about="#Disappearance"/>
+    <rdf:Description rdf:about="#Exposure"/>
+    <rdf:Description rdf:about="#Crevasse"/>
+    <rdf:Description rdf:about="#IcefallCollapse"/>
+    <rdf:Description rdf:about="#FallingRockIce"/>
+    <rdf:Description rdf:about="#OtherCause"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+
+</rdf:RDF>

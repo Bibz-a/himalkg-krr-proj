@@ -1,0 +1,9 @@
+@prefix hkg: <http://himalkg.org/ontology#> .
+@prefix mem: <http://himalkg.org/resource/membership/> .
+
+# Scenario 3 - functional datatype property / complement.
+# MANA15101-1 already has summited false. Adding summited true breaks the
+# functionality of summited; it would also make the membership both a
+# SummitMembership and a NonSummitMembership (= Membership and not SummitMembership).
+# Expected: ontology INCONSISTENT.
+mem:MANA15101-1 hkg:summited true .

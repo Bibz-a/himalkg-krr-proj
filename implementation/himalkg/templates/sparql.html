@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import term %}
+{% block title %}SPARQL{% endblock %}
+{% block content %}
+<h1>SPARQL endpoint</h1>
+<p class="sub">Read-only SPARQL 1.1 endpoint at <code>/sparql</code> (GET or POST, parameter <code>query</code>).
+  Programs get <code>application/sparql-results+json</code>, <code>+xml</code>, <code>text/csv</code> or, for CONSTRUCT, Turtle / JSON-LD,
+  depending on the <code>Accept</code> header. SERVICE clauses to Wikidata and DBpedia are supported.</p>
+<form method="post" action="/sparql" class="card">
+  <textarea name="query" spellcheck="false">{{ default_query }}</textarea>
+  <div class="filters" style="margin-top:10px">
+    <button type="submit">Run</button>
+    <label>Result format
+      <select name="format"><option value="">table (HTML)</option><option value="json">JSON</option>
+        <option value="xml">XML</option><option value="csv">CSV</option><option value="tsv">TSV</option></select></label>
+  </div>
+</form>
+{% if names %}
+<div class="card scroll">
+  <p class="muted">{{ rows|length }} row(s)</p>
+  <table><thead><tr>{% for n in names %}<th>{{ n }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for r in rows %}<tr>{% for c in r %}<td>{{ term(c) }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+</div>
+{% endif %}
+{% endblock %}

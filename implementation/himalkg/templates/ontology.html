@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Ontology{% endblock %}
+{% block content %}
+<h1>HimalKG ontology</h1>
+<p class="sub">{{ classes|length }} classes, {{ props|selectattr("kind", "equalto", "object")|list|length }} object properties,
+  {{ props|selectattr("kind", "equalto", "datatype")|list|length }} datatype properties.
+  Download as <a href="/ontology?format=ttl">Turtle</a> or <a href="/ontology?format=rdf">RDF/XML</a>.
+  Defined classes (≡) are what the reasoner uses to classify individuals.</p>
+<div class="card">
+  <h2>Classes</h2>
+  <table><thead><tr><th>Class</th><th>Definition / superclasses</th><th>Comment</th></tr></thead><tbody>
+  {% for c in classes %}
+    <tr><td><a href="{{ c.href }}">{{ c.name }}</a></td>
+      <td>{% for d in c.defs %}<div><code>≡ {{ d }}</code></div>{% endfor %}
+          {% for s in c.supers %}<div class="muted"><code>⊑ {{ s }}</code></div>{% endfor %}</td>
+      <td class="muted">{{ c.comment }}</td></tr>
+  {% endfor %}</tbody></table>
+</div>
+<div class="card">
+  <h2>Properties</h2>
+  <table><thead><tr><th>Property</th><th>Kind</th><th>Domain</th><th>Range</th><th>Characteristics</th></tr></thead><tbody>
+  {% for p in props %}
+    <tr><td><a href="{{ p.href }}">{{ p.name }}</a></td><td>{{ p.kind }}</td><td>{{ p.domain }}</td><td>{{ p.range }}</td><td>{{ p.chars }}</td></tr>
+  {% endfor %}</tbody></table>
+</div>
+{% endblock %}

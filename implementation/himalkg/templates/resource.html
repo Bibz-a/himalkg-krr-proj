@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_macros.html" import term %}
+{% block title %}{{ label }}{% endblock %}
+{% block content %}
+<h1>{{ label }}</h1>
+<p class="uri">{{ uri }}</p>
+<p>{% for t in types %}<span class="tag">{{ term(t) }}</span>{% endfor %}</p>
+<p class="muted" style="font-size:13px">
+  Also as <a href="?format=ttl">Turtle</a> · <a href="?format=jsonld">JSON-LD</a> · <a href="?format=nt">N-Triples</a>
+  (or request this URL with an <code>Accept</code> header) · <a href="/explore?uri={{ uri|urlencode }}">explore as a graph</a>
+</p>
+{% if same_as %}
+<div class="card"><h2>Same as (linked open data)</h2>
+  {% for s in same_as %}<div><a href="{{ s }}" target="_blank" rel="noopener">{{ s }}</a></div>{% endfor %}</div>
+{% endif %}
+
+{% if person %}
+<div class="card"><h2>Expeditions</h2>
+  <table><thead><tr><th>Expedition</th><th>Peak</th><th class="num">Year</th><th>Season</th><th>Role</th><th>Summit</th><th>Oxygen</th><th>Died of</th></tr></thead>
+  <tbody>{% for r in person %}
+    <tr><td><a href="{{ r.href }}">{{ r.exp }}</a></td><td>{{ r.peak }}</td><td class="num">{{ r.year }}</td><td>{{ r.season }}</td>
+      <td>{{ r.role }}</td><td>{{ "yes" if r.summited else "no" }}</td><td>{{ r.oxygen }}</td><td>{{ r.cause }}</td></tr>
+  {% endfor %}</tbody></table>
+</div>
+{% endif %}
+
+<div class="card"><h2>Properties</h2>
+  <table><tbody>
+  {% for name, p, o in outgoing %}<tr><td style="width:30%">{{ term(p) }}</td><td>{{ term(o) }}</td></tr>{% endfor %}
+  {% for name, text in expressions %}<tr><td>{{ name }}</td><td><code>{{ text }}</code></td></tr>{% endfor %}
+  </tbody></table>
+</div>
+
+{% if incoming %}
+<div class="card scroll"><h2>Referenced by ({{ incoming|length }}{% if incoming|length >= 300 %}, first 300{% endif %})</h2>
+  <table><tbody>
+  {% for name, s, p in incoming %}<tr><td>{{ term(s) }}</td><td>{{ term(p) }}</td></tr>{% endfor %}
+  </tbody></table>
+</div>
+{% endif %}
+{% endblock %}

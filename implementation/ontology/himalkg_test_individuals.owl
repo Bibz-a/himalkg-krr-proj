@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:hkg="http://himalkg.org/ontology#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+>
+  <rdf:Description rdf:about="http://himalkg.org/resource/route/EVER-s-col-se-ridge">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Route"/>
+    <rdfs:label>S Col-SE Ridge (Everest)</rdfs:label>
+    <hkg:routeName>S Col-SE Ridge</hkg:routeName>
+    <hkg:routeOn rdf:resource="http://himalkg.org/resource/peak/EVER"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/membership/ANN115101-6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#ClimberMembership"/>
+    <hkg:ofPerson rdf:resource="http://himalkg.org/resource/person/samuli-mansikka-1978"/>
+    <hkg:roleTitle>Climber</hkg:roleTitle>
+    <hkg:summited rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:summited>
+    <hkg:usedOxygen rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hkg:usedOxygen>
+    <hkg:diedOf rdf:resource="http://himalkg.org/ontology#Fall"/>
+    <hkg:deathHeightM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7400</hkg:deathHeightM>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/country/finland">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label>Finland</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/peak/MANA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:label>Manaslu</rdfs:label>
+    <hkg:peakCode>MANA</hkg:peakCode>
+    <hkg:heightM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8163</hkg:heightM>
+    <hkg:firstAscentYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1956</hkg:firstAscentYear>
+    <hkg:inHimal rdf:resource="http://himalkg.org/resource/himal/manaslu-mansiri"/>
+    <hkg:hasHostCountry rdf:resource="http://himalkg.org/resource/country/nepal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/person/elisabeth-marie-bernadette-revol-1979">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Person"/>
+    <hkg:name>Elisabeth Marie Bernadette Revol</hkg:name>
+    <rdfs:label>Elisabeth Marie Bernadette Revol (1979)</rdfs:label>
+    <hkg:sex>F</hkg:sex>
+    <hkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1979</hkg:birthYear>
+    <hkg:citizenOf rdf:resource="http://himalkg.org/resource/country/france"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/himal/khumbu">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Himal"/>
+    <rdfs:label>Khumbu</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/termination/success-main-peak">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#TerminationReason"/>
+    <rdfs:label>Success (main peak)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/route/MANA-ne-face">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Route"/>
+    <rdfs:label>NE Face (Manaslu)</rdfs:label>
+    <hkg:routeName>NE Face</hkg:routeName>
+    <hkg:routeOn rdf:resource="http://himalkg.org/resource/peak/MANA"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/person/dorje-gyalzen-sherpa-1982">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Person"/>
+    <hkg:name>Dorje Gyalzen Sherpa</hkg:name>
+    <rdfs:label>Dorje Gyalzen Sherpa (1982)</rdfs:label>
+    <hkg:sex>M</hkg:sex>
+    <hkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1982</hkg:birthYear>
+    <hkg:citizenOf rdf:resource="http://himalkg.org/resource/country/nepal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/expedition/MANA15101">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:label>MANA15101: Manaslu Spring 2015</rdfs:label>
+    <hkg:expId>MANA15101</hkg:expId>
+    <hkg:year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</hkg:year>
+    <hkg:totalDays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">27</hkg:totalDays>
+    <hkg:highpointM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8163</hkg:highpointM>
+    <hkg:onPeak rdf:resource="http://himalkg.org/resource/peak/MANA"/>
+    <hkg:inSeason rdf:resource="http://himalkg.org/ontology#Spring"/>
+    <hkg:climbedFrom rdf:resource="http://himalkg.org/resource/country/nepal"/>
+    <hkg:organisedBy rdf:resource="http://himalkg.org/resource/agency/cho-oyu-trekking"/>
+    <hkg:followsRoute rdf:resource="http://himalkg.org/resource/route/MANA-ne-face"/>
+    <hkg:onCommercialRoute rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:onCommercialRoute>
+    <hkg:terminatedBy rdf:resource="http://himalkg.org/resource/termination/success-main-peak"/>
+    <hkg:hasMembership rdf:resource="http://himalkg.org/resource/membership/MANA15101-1"/>
+    <hkg:hasMembership rdf:resource="http://himalkg.org/resource/membership/MANA15101-2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/membership/MANA15101-1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#LeaderMembership"/>
+    <hkg:ofPerson rdf:resource="http://himalkg.org/resource/person/peter-hamor-1964"/>
+    <hkg:roleTitle>Leader</hkg:roleTitle>
+    <hkg:summited rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hkg:summited>
+    <hkg:usedOxygen rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hkg:usedOxygen>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/peak/ANN1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:label>Annapurna I</rdfs:label>
+    <hkg:peakCode>ANN1</hkg:peakCode>
+    <hkg:heightM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8091</hkg:heightM>
+    <hkg:firstAscentYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1950</hkg:firstAscentYear>
+    <hkg:inHimal rdf:resource="http://himalkg.org/resource/himal/annapurna"/>
+    <hkg:hasHostCountry rdf:resource="http://himalkg.org/resource/country/nepal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/membership/MANA15101-2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#ClimberMembership"/>
+    <hkg:ofPerson rdf:resource="http://himalkg.org/resource/person/pavel-bem-1963"/>
+    <hkg:roleTitle>Climber</hkg:roleTitle>
+    <hkg:summited rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:summited>
+    <hkg:usedOxygen rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hkg:usedOxygen>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/person/kenton-edward-cool-1973">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Person"/>
+    <hkg:name>Kenton Edward Cool</hkg:name>
+    <rdfs:label>Kenton Edward Cool (1973)</rdfs:label>
+    <hkg:sex>M</hkg:sex>
+    <hkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1973</hkg:birthYear>
+    <hkg:citizenOf rdf:resource="http://himalkg.org/resource/country/uk"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/himal/manaslu-mansiri">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Himal"/>
+    <rdfs:label>Manaslu/Mansiri</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/route/ANN1-n-face">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Route"/>
+    <rdfs:label>N Face (Annapurna I)</rdfs:label>
+    <hkg:routeName>N Face</hkg:routeName>
+    <hkg:routeOn rdf:resource="http://himalkg.org/resource/peak/ANN1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/person/samuli-mansikka-1978">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Person"/>
+    <hkg:name>Samuli Mansikka</hkg:name>
+    <rdfs:label>Samuli Mansikka (1978)</rdfs:label>
+    <skos:altLabel>Mika</skos:altLabel>
+    <hkg:sex>M</hkg:sex>
+    <hkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1978</hkg:birthYear>
+    <hkg:citizenOf rdf:resource="http://himalkg.org/resource/country/finland"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/expedition/MANA16401">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:label>MANA16401: Manaslu Winter 2016</rdfs:label>
+    <hkg:expId>MANA16401</hkg:expId>
+    <hkg:year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2016</hkg:year>
+    <hkg:totalDays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">23</hkg:totalDays>
+    <hkg:highpointM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7300</hkg:highpointM>
+    <hkg:onPeak rdf:resource="http://himalkg.org/resource/peak/MANA"/>
+    <hkg:inSeason rdf:resource="http://himalkg.org/ontology#Winter"/>
+    <hkg:climbedFrom rdf:resource="http://himalkg.org/resource/country/nepal"/>
+    <hkg:organisedBy rdf:resource="http://himalkg.org/resource/agency/satori-adventures"/>
+    <hkg:followsRoute rdf:resource="http://himalkg.org/resource/route/MANA-ne-face"/>
+    <hkg:onCommercialRoute rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:onCommercialRoute>
+    <hkg:terminatedBy rdf:resource="http://himalkg.org/resource/termination/bad-conditions-deep-snow-avalanching-falling-ice-or-rock"/>
+    <hkg:hasMembership rdf:resource="http://himalkg.org/resource/membership/MANA16401-1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/peak/AMAD">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:label>Ama Dablam</rdfs:label>
+    <hkg:peakCode>AMAD</hkg:peakCode>
+    <hkg:heightM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6814</hkg:heightM>
+    <hkg:firstAscentYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1961</hkg:firstAscentYear>
+    <hkg:inHimal rdf:resource="http://himalkg.org/resource/himal/khumbu"/>
+    <hkg:hasHostCountry rdf:resource="http://himalkg.org/resource/country/nepal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/membership/EVER19107-3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#HiredMembership"/>
+    <hkg:ofPerson rdf:resource="http://himalkg.org/resource/person/dorje-gyalzen-sherpa-1982"/>
+    <hkg:roleTitle>H-A Worker</hkg:roleTitle>
+    <hkg:summited rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:summited>
+    <hkg:usedOxygen rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:usedOxygen>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/expedition/EVER19107">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:label>EVER19107: Everest Spring 2019</rdfs:label>
+    <hkg:expId>EVER19107</hkg:expId>
+    <hkg:year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2019</hkg:year>
+    <hkg:totalDays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">26</hkg:totalDays>
+    <hkg:highpointM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8849</hkg:highpointM>
+    <hkg:onPeak rdf:resource="http://himalkg.org/resource/peak/EVER"/>
+    <hkg:inSeason rdf:resource="http://himalkg.org/ontology#Spring"/>
+    <hkg:climbedFrom rdf:resource="http://himalkg.org/resource/country/nepal"/>
+    <hkg:organisedBy rdf:resource="http://himalkg.org/resource/agency/himalayan-guides"/>
+    <hkg:followsRoute rdf:resource="http://himalkg.org/resource/route/EVER-s-col-se-ridge"/>
+    <hkg:onCommercialRoute rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:onCommercialRoute>
+    <hkg:terminatedBy rdf:resource="http://himalkg.org/resource/termination/success-main-peak"/>
+    <hkg:hasMembership rdf:resource="http://himalkg.org/resource/membership/EVER19107-1"/>
+    <hkg:hasMembership rdf:resource="http://himalkg.org/resource/membership/EVER19107-3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/expedition/ANN115101">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:label>ANN115101: Annapurna I Spring 2015</rdfs:label>
+    <hkg:expId>ANN115101</hkg:expId>
+    <hkg:year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</hkg:year>
+    <hkg:totalDays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">26</hkg:totalDays>
+    <hkg:highpointM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8091</hkg:highpointM>
+    <hkg:onPeak rdf:resource="http://himalkg.org/resource/peak/ANN1"/>
+    <hkg:inSeason rdf:resource="http://himalkg.org/ontology#Spring"/>
+    <hkg:climbedFrom rdf:resource="http://himalkg.org/resource/country/nepal"/>
+    <hkg:organisedBy rdf:resource="http://himalkg.org/resource/agency/dreamers-destination-treks"/>
+    <hkg:followsRoute rdf:resource="http://himalkg.org/resource/route/ANN1-n-face"/>
+    <hkg:onCommercialRoute rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hkg:onCommercialRoute>
+    <hkg:terminatedBy rdf:resource="http://himalkg.org/resource/termination/success-main-peak"/>
+    <hkg:hasMembership rdf:resource="http://himalkg.org/resource/membership/ANN115101-6"/>
+    <hkg:hasMembership rdf:resource="http://himalkg.org/resource/membership/ANN115101-13"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/peak/EVER">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:label>Everest</rdfs:label>
+    <hkg:peakCode>EVER</hkg:peakCode>
+    <hkg:heightM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8849</hkg:heightM>
+    <hkg:firstAscentYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1953</hkg:firstAscentYear>
+    <hkg:inHimal rdf:resource="http://himalkg.org/resource/himal/khumbu"/>
+    <hkg:hasHostCountry rdf:resource="http://himalkg.org/resource/country/nepal"/>
+    <hkg:hasHostCountry rdf:resource="http://himalkg.org/resource/country/china"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/country/czech-republic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label>Czech Republic</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/person/peter-hamor-1964">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Person"/>
+    <hkg:name>Peter Hamor</hkg:name>
+    <rdfs:label>Peter Hamor (1964)</rdfs:label>
+    <hkg:sex>M</hkg:sex>
+    <hkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1964</hkg:birthYear>
+    <hkg:citizenOf rdf:resource="http://himalkg.org/resource/country/slovakia"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/country/slovakia">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label>Slovakia</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/membership/ANN115101-13">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#HiredMembership"/>
+    <hkg:ofPerson rdf:resource="http://himalkg.org/resource/person/pema-chhiring-sherpa-1980"/>
+    <hkg:roleTitle>H-A Worker</hkg:roleTitle>
+    <hkg:summited rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:summited>
+    <hkg:usedOxygen rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:usedOxygen>
+    <hkg:diedOf rdf:resource="http://himalkg.org/ontology#Fall"/>
+    <hkg:deathHeightM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7400</hkg:deathHeightM>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/agency/cho-oyu-trekking">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Agency"/>
+    <rdfs:label>Cho Oyu Trekking</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/country/uk">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label>UK</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/person/pavel-bem-1963">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Person"/>
+    <hkg:name>Pavel Bem</hkg:name>
+    <rdfs:label>Pavel Bem (1963)</rdfs:label>
+    <hkg:sex>M</hkg:sex>
+    <hkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1963</hkg:birthYear>
+    <hkg:citizenOf rdf:resource="http://himalkg.org/resource/country/czech-republic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/country/nepal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label>Nepal</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb8">
+    <rdf:first rdf:resource="http://himalkg.org/resource/country/france"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb7">
+    <rdf:first rdf:resource="http://himalkg.org/resource/country/slovakia"/>
+    <rdf:rest rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb8"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/person/pema-chhiring-sherpa-1980">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Person"/>
+    <hkg:name>Pema Chhiring Sherpa</hkg:name>
+    <rdfs:label>Pema Chhiring Sherpa (1980)</rdfs:label>
+    <skos:altLabel>Pemba</skos:altLabel>
+    <hkg:sex>M</hkg:sex>
+    <hkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1980</hkg:birthYear>
+    <hkg:citizenOf rdf:resource="http://himalkg.org/resource/country/nepal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/agency/dreamers-destination-treks">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Agency"/>
+    <rdfs:label>Dreamers Destination Treks</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/country/china">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label>China</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb6">
+    <rdf:first rdf:resource="http://himalkg.org/resource/country/czech-republic"/>
+    <rdf:rest rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb7"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/termination/bad-conditions-deep-snow-avalanching-falling-ice-or-rock">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#TerminationReason"/>
+    <rdfs:label>Bad conditions (deep snow, avalanching, falling ice, or rock)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/himal/annapurna">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Himal"/>
+    <rdfs:label>Annapurna</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/test-individuals">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:imports rdf:resource="http://himalkg.org/ontology"/>
+    <rdfs:comment xml:lang="en">Hand-annotated test individuals for the HimalKG ontology.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb2">
+    <rdf:first rdf:resource="http://himalkg.org/resource/country/nepal"/>
+    <rdf:rest rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/membership/MANA16401-1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#LeaderMembership"/>
+    <hkg:ofPerson rdf:resource="http://himalkg.org/resource/person/elisabeth-marie-bernadette-revol-1979"/>
+    <hkg:roleTitle>Leader</hkg:roleTitle>
+    <hkg:summited rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hkg:summited>
+    <hkg:usedOxygen rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hkg:usedOxygen>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/agency/satori-adventures">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Agency"/>
+    <rdfs:label>Satori Adventures</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/membership/EVER19107-1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#LeaderMembership"/>
+    <hkg:ofPerson rdf:resource="http://himalkg.org/resource/person/kenton-edward-cool-1973"/>
+    <hkg:roleTitle>Leader</hkg:roleTitle>
+    <hkg:summited rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:summited>
+    <hkg:usedOxygen rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:usedOxygen>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/country/france">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label>France</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/agency/himalayan-guides">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Agency"/>
+    <rdfs:label>Himalayan Guides</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb3">
+    <rdf:first rdf:resource="http://himalkg.org/resource/country/china"/>
+    <rdf:rest rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb4">
+    <rdf:first rdf:resource="http://himalkg.org/resource/country/uk"/>
+    <rdf:rest rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb5">
+    <rdf:first rdf:resource="http://himalkg.org/resource/country/finland"/>
+    <rdf:rest rdf:nodeID="n6c842ebe4c014c44a973c3f8f81eb0ecb6"/>
+  </rdf:Description>
+</rdf:RDF>

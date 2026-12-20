@@ -1,0 +1,10 @@
+@prefix hkg:  <http://himalkg.org/ontology#> .
+@prefix exp:  <http://himalkg.org/resource/expedition/> .
+@prefix peak: <http://himalkg.org/resource/peak/> .
+
+# Scenario 2 - a functional property chained with another functional property.
+# onPeak is functional, so an expedition on EVER and MANA forces EVER owl:sameAs MANA.
+# heightM is functional too, and the merged individual would have two different
+# heights (8849 and 8163), which is impossible.
+# Expected: ontology INCONSISTENT (found only through the chain of two axioms).
+exp:EVER19107 hkg:onPeak peak:MANA .

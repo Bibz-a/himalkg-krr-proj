@@ -1,0 +1,17 @@
+# CQ9  Which transborder peaks were climbed from China, and how successfully?
+# Uses: INFERRED classes hkg:TransborderPeak (min 2 host countries) and hkg:SuccessfulExpedition.
+PREFIX hkg:     <http://himalkg.org/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX country: <http://himalkg.org/resource/country/>
+
+SELECT ?peak (COUNT(DISTINCT ?e) AS ?expeditionsFromChina)
+       (COUNT(DISTINCT ?s) AS ?successful)
+WHERE {
+  ?e hkg:climbedFrom country:china ; hkg:onPeak ?k .
+  ?k a hkg:TransborderPeak ; rdfs:label ?peak .
+  OPTIONAL { ?e a hkg:SuccessfulExpedition . BIND(?e AS ?s) }
+}
+GROUP BY ?peak
+ORDER BY DESC(?expeditionsFromChina)

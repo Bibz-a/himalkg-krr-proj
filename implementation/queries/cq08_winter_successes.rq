@@ -1,0 +1,18 @@
+# CQ8  Which winter expeditions succeeded?
+# Uses: INFERRED classes hkg:WinterExpedition and hkg:SuccessfulExpedition.
+PREFIX hkg:     <http://himalkg.org/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX country: <http://himalkg.org/resource/country/>
+
+SELECT ?expedition ?peak ?year ?agency (COUNT(DISTINCT ?m) AS ?summiters)
+WHERE {
+  ?e a hkg:WinterExpedition , hkg:SuccessfulExpedition ;
+     hkg:expId ?expedition ; hkg:year ?year ; hkg:onPeak/rdfs:label ?peak ;
+     hkg:hasMembership ?m .
+  ?m a hkg:SummitMembership .
+  OPTIONAL { ?e hkg:organisedBy/rdfs:label ?agency }
+}
+GROUP BY ?expedition ?peak ?year ?agency
+ORDER BY ?year ?expedition

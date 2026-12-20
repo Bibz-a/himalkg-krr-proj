@@ -1,0 +1,17 @@
+# CQ7  Why do failed expeditions turn back?
+# Uses: INFERRED class hkg:SuccessfulExpedition. Note the closed-world step:
+# OWL cannot conclude "not successful" (open world), but SPARQL FILTER NOT EXISTS
+# deliberately treats the absence of the inferred type as failure.
+PREFIX hkg:     <http://himalkg.org/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX country: <http://himalkg.org/resource/country/>
+
+SELECT ?reason (COUNT(?e) AS ?expeditions)
+WHERE {
+  ?e a hkg:Expedition ; hkg:terminatedBy/rdfs:label ?reason .
+  FILTER NOT EXISTS { ?e a hkg:SuccessfulExpedition }
+}
+GROUP BY ?reason
+ORDER BY DESC(?expeditions)

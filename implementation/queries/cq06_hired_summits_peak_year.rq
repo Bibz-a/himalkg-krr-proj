@@ -1,0 +1,15 @@
+# CQ6  How many summits did hired staff make on each peak in each year?
+# Uses: asserted role class hkg:HiredMembership and hkg:summited.
+PREFIX hkg:     <http://himalkg.org/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX country: <http://himalkg.org/resource/country/>
+
+SELECT ?peak ?year (COUNT(?m) AS ?hiredSummits)
+WHERE {
+  ?m a hkg:HiredMembership ; hkg:summited true ; hkg:membershipOf ?e .
+  ?e hkg:onPeak/rdfs:label ?peak ; hkg:year ?year .
+}
+GROUP BY ?peak ?year
+ORDER BY ?peak ?year

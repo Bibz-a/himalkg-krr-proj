@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_macros.html" import hbar %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Risk on Nepal's eight-thousanders, 2015–2024</h1>
+<p class="sub">Every number on this page is a live SPARQL query over the knowledge graph. Success and fatality
+  come from classes inferred by the OWL reasoner, not from columns in the source tables.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">{{ "{:,}".format(d.kpi.exp) }}</div><div class="l">expeditions</div></div>
+  <div class="kpi"><div class="v">{{ "{:,}".format(d.kpi.mem) }}</div><div class="l">memberships</div></div>
+  <div class="kpi"><div class="v">{{ "{:,}".format(d.kpi.persons) }}</div><div class="l">distinct people</div></div>
+  <div class="kpi"><div class="v">{{ "{:,}".format(d.kpi.summits) }}</div><div class="l">individual summits</div></div>
+  <div class="kpi"><div class="v">{{ "{:,}".format(d.kpi.deaths) }}</div><div class="l">deaths</div></div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h2>Death rate by peak</h2>
+    {{ hbar(d.peaks, "peak", "rate", fmt="{:.2f}", unit=" %", caption="Deaths per 100 memberships by peak") }}
+    <div class="axis-note">Deaths per 100 expedition memberships (hired staff included), all seasons.</div>
+  </div>
+  <div class="card">
+    <h2>Deaths by primary cause</h2>
+    {{ hbar(d.causes, "label", "n", caption="Deaths by cause") }}
+    <div class="axis-note">Causes are the 11 members of the enumerated class <code>hkg:DeathCause</code>.</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Summits per year</h2>
+  {{ hbar(d.years, "label", "n", caption="Individual summits per year") }}
+  <div class="axis-note">2015 (Nepal earthquake) and 2020 (COVID-19 closure) stand out.</div>
+</div>
+
+<div class="card">
+  <h2>Peak × season</h2>
+  <table>
+    <thead><tr><th>Peak</th><th>Season</th><th class="num">Expeditions</th><th class="num">Successful</th>
+      <th class="num">Success rate</th><th class="num">Memberships</th><th class="num">Deaths</th><th class="num">Death rate</th></tr></thead>
+    <tbody>
+    {% for r in d.rows %}
+      <tr><td><a href="/resource/peak/{{ r.code }}">{{ r.peak }}</a></td><td>{{ r.season }}</td>
+        <td class="num">{{ r.exp }}</td><td class="num">{{ r.succ }}</td><td class="num">{{ "%.0f"|format(r.succ_pct) }} %</td>
+        <td class="num">{{ "{:,}".format(r.mem) }}</td><td class="num">{{ r.deaths }}</td><td class="num">{{ "%.2f"|format(r.death_pct) }} %</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

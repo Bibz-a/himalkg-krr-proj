@@ -1,0 +1,22 @@
+# CQ4  Agencies by number of expeditions and success rate (agencies with >= 10 expeditions).
+# Uses: INFERRED classes hkg:SuccessfulExpedition and hkg:FatalExpedition.
+PREFIX hkg:     <http://himalkg.org/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX country: <http://himalkg.org/resource/country/>
+
+SELECT ?agency
+       (COUNT(DISTINCT ?e) AS ?expeditions)
+       (COUNT(DISTINCT ?s) AS ?successful)
+       (ROUND(100 * COUNT(DISTINCT ?s) / COUNT(DISTINCT ?e)) AS ?successPct)
+       (COUNT(DISTINCT ?f) AS ?fatal)
+WHERE {
+  ?e a hkg:Expedition ; hkg:organisedBy ?a .
+  ?a rdfs:label ?agency .
+  OPTIONAL { ?e a hkg:SuccessfulExpedition . BIND(?e AS ?s) }
+  OPTIONAL { ?e a hkg:FatalExpedition . BIND(?e AS ?f) }
+}
+GROUP BY ?agency
+HAVING (COUNT(DISTINCT ?e) >= 10)
+ORDER BY DESC(?expeditions)

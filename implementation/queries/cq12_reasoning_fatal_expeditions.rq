@@ -1,0 +1,21 @@
+# CQ12 (reasoning) Which expeditions are inferred to be fatal?
+# hkg:FatalExpedition is never asserted: it is derived by HermiT from
+#   FatalExpedition == Expedition and (hasMembership some DeceasedMembership)
+#   DeceasedMembership == Membership and (diedOf some DeathCause).
+# Against the asserted data alone this query returns no rows.
+PREFIX hkg:     <http://himalkg.org/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX country: <http://himalkg.org/resource/country/>
+
+SELECT ?expedition ?peak ?year ?season (COUNT(DISTINCT ?d) AS ?deaths)
+       (GROUP_CONCAT(DISTINCT ?cause; separator=", ") AS ?causes)
+WHERE {
+  ?e a hkg:FatalExpedition ; hkg:expId ?expedition ; hkg:year ?year ;
+     hkg:onPeak/rdfs:label ?peak ; hkg:inSeason/rdfs:label ?season ;
+     hkg:hasMembership ?d .
+  ?d a hkg:DeceasedMembership ; hkg:diedOf/rdfs:label ?cause .
+}
+GROUP BY ?expedition ?peak ?year ?season
+ORDER BY DESC(?deaths) ?year

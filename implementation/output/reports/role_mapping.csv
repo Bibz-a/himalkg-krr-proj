@@ -1,0 +1,124 @@
+status,hired,leader_flag,support_flag,role_class,memberships
+Climber,False,False,False,ClimberMembership,7722
+H-A Worker,True,False,False,HiredMembership,6206
+Leader,False,True,False,LeaderMembership,1348
+Climbing Guide,False,False,False,ClimberMembership,136
+Rope-Fixing,True,False,False,HiredMembership,113
+H-A Assistant,True,False,False,HiredMembership,93
+Sirdar,True,False,False,HiredMembership,74
+Deputy Leader,False,True,False,LeaderMembership,39
+Co-Leader,False,True,False,LeaderMembership,38
+Leader,False,False,False,LeaderMembership,29
+Exp Doctor,False,False,False,SupportMembership,27
+Climber (C3 only),False,False,False,ClimberMembership,26
+Cameraman,False,False,False,SupportMembership,20
+Climbing Leader,False,True,False,LeaderMembership,17
+BC Manager,False,False,False,SupportMembership,12
+Everest Climber,False,False,False,ClimberMembership,12
+Climbing Guide,True,False,False,HiredMembership,10
+Climber/Cameraman,False,False,False,ClimberMembership,9
+Lhotse Climber,False,False,False,ClimberMembership,8
+Member,False,False,False,ClimberMembership,8
+Climber (Xfr),False,False,False,ClimberMembership,7
+Support Climber,False,False,False,SupportMembership,7
+Climbing Leader,True,False,False,HiredMembership,6
+Climbing Leader,False,False,False,LeaderMembership,6
+Photographer,False,False,False,SupportMembership,5
+Support Crew,False,False,False,SupportMembership,5
+Climber (Dinner),False,False,False,ClimberMembership,5
+Climbing Guide,False,True,False,LeaderMembership,5
+Climber (Grp 2),False,False,False,ClimberMembership,4
+H-A Worder,True,False,False,HiredMembership,4
+Leader/Exp Doctor,False,True,False,LeaderMembership,4
+Climber (Grp 1),False,False,False,ClimberMembership,4
+Rope-Fixing,True,True,False,HiredMembership,4
+Icefall Doctor (SPCC),True,False,False,HiredMembership,4
+Climber (CSS),False,False,False,ClimberMembership,4
+Climber,False,False,True,SupportMembership,4
+Assistant Guide,False,False,False,ClimberMembership,4
+Support,False,False,False,SupportMembership,3
+Leader/BC Manager,False,True,False,LeaderMembership,3
+Leader/BC Mgr,False,True,False,LeaderMembership,3
+Icefall Doctor,True,False,False,HiredMembership,3
+BC Staff,False,False,False,SupportMembership,3
+Camerman,False,False,False,SupportMembership,3
+Climber,False,True,False,LeaderMembership,3
+Climber (MM),False,False,False,ClimberMembership,3
+Cameraman,True,False,False,HiredMembership,3
+BC Kitchen Staff,True,False,False,HiredMembership,3
+Climbing Sirdar,True,False,False,HiredMembership,3
+Exp Cook,True,False,False,HiredMembership,2
+Climbing Guide (Pvt),False,False,False,ClimberMembership,2
+BC/ABC Mgr,False,False,False,SupportMembership,2
+BC Cook,True,False,False,HiredMembership,2
+BC Mgr,False,False,False,SupportMembership,2
+BC Chef,False,False,False,SupportMembership,2
+Climbing Guide (Pvt)_,True,False,False,HiredMembership,2
+Sirdar/Climbing Ldr,True,False,False,HiredMembership,2
+Climber (C2 only),False,False,False,ClimberMembership,2
+Climber/Coach,False,False,False,ClimberMembership,2
+Assistant Leader,False,False,False,LeaderMembership,2
+Advisor,False,False,False,SupportMembership,2
+Rope-Fixing Leader,True,True,False,HiredMembership,2
+Base Camp Cook,False,False,False,SupportMembership,2
+Co-Leader,False,False,False,LeaderMembership,2
+Support Climber,False,False,True,SupportMembership,2
+C2 Cook,True,False,False,HiredMembership,2
+Broadcast Crew,False,False,False,SupportMembership,2
+BC Cook,False,False,False,SupportMembership,1
+H-A WOrker,True,False,False,HiredMembership,1
+BC Support/Cameraman,False,False,False,SupportMembership,1
+Climbing Guide (Pvt)_,False,False,False,ClimberMembership,1
+Climber Sirdar,True,False,False,HiredMembership,1
+Climber/Exp Doctor,False,False,False,ClimberMembership,1
+Kitchen Staff,True,False,False,HiredMembership,1
+Climber/Film Crew,False,False,False,ClimberMembership,1
+Film Crew,False,False,False,SupportMembership,1
+Everest-Lhotse Climber,False,False,False,ClimberMembership,1
+Leader/Instructor,False,True,False,LeaderMembership,1
+Member/Instructor,False,False,False,ClimberMembership,1
+Media Coordinator,False,False,False,SupportMembership,1
+"Leader, BC Manager",False,True,False,LeaderMembership,1
+Medical Officer,False,False,False,SupportMembership,1
+Leader (Nominal),False,True,False,LeaderMembership,1
+Leader (nomimal),False,True,False,LeaderMembership,1
+Assistant Guide,False,True,False,LeaderMembership,1
+Climber/Reporter,False,False,False,ClimberMembership,1
+Non-Climber,False,False,False,SupportMembership,1
+ABC Staff,False,False,False,SupportMembership,1
+Climber (Pvt),False,False,False,ClimberMembership,1
+Assistant Leader,False,True,False,LeaderMembership,1
+Climber (Lhotse),False,False,False,ClimberMembership,1
+HA-Cook,True,False,False,HiredMembership,1
+Deputry Leader,False,True,False,LeaderMembership,1
+Exp Docter,False,False,False,SupportMembership,1
+Film Team,False,False,True,SupportMembership,1
+Film Support,False,False,True,SupportMembership,1
+H-A Worker,True,True,False,HiredMembership,1
+Exp Doctor (C2 only),False,False,False,SupportMembership,1
+H-A Assistand,True,False,False,HiredMembership,1
+Climbing Guide (Grp 1),False,False,False,ClimberMembership,1
+Climbev,False,False,False,ClimberMembership,1
+H-A Worker (Cameraman),True,False,False,HiredMembership,1
+Climbing Guide,False,False,True,SupportMembership,1
+Climber/Paraglider,False,False,False,ClimberMembership,1
+Climber (only C3),False,False,False,ClimberMembership,1
+Mingtemba (Mikel),True,False,False,HiredMembership,1
+Switzerland,False,True,False,LeaderMembership,1
+Climbing Leader,True,True,False,HiredMembership,1
+Leader,True,True,False,HiredMembership,1
+Drone Operator,False,False,False,SupportMembership,1
+H-A Worker (Chef),True,False,False,HiredMembership,1
+Rope-Fixing,True,False,True,HiredMembership,1
+BC Support,False,False,False,SupportMembership,1
+Rope-Fixing Cameraman,True,False,False,HiredMembership,1
+Climber/Camerman,False,False,False,ClimberMembership,1
+Ireland,False,False,False,ClimberMembership,1
+H-a Worker,True,False,False,HiredMembership,1
+Agency manager,True,False,False,HiredMembership,1
+Camerman,True,False,False,HiredMembership,1
+Climbler,False,False,False,ClimberMembership,1
+Climber (Nuptse only),False,False,False,ClimberMembership,1
+Norway,False,False,False,ClimberMembership,1
+France,False,False,False,ClimberMembership,1
+Leader (N Col only),False,True,False,LeaderMembership,1

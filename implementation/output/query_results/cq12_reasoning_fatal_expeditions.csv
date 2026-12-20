@@ -1,0 +1,89 @@
+expedition,peak,year,season,deaths,causes
+EVER15159,Everest,2015,Spring,6,Avalanche
+EVER24109,Everest,2024,Spring,5,"Acute mountain sickness, Exhaustion, Falling rock / ice"
+EVER15154,Everest,2015,Spring,3,Avalanche
+EVER16148,Everest,2016,Spring,3,"Disappearance (unexplained), Exhaustion"
+KANG19104,Kangchenjunga,2019,Spring,3,"Exposure / frostbite, Disappearance (unexplained)"
+MAKA19102,Makalu,2019,Spring,3,"Acute mountain sickness, Exhaustion"
+EVER23102,Everest,2023,Spring,3,Icefall collapse
+ANN115101,Annapurna I,2015,Spring,2,Fall
+EVER15161,Everest,2015,Spring,2,Avalanche
+EVER16105,Everest,2016,Spring,2,Acute mountain sickness
+MAKA16102,Makalu,2016,Spring,2,Illness (non-AMS)
+EVER21125,Everest,2021,Spring,2,Exhaustion
+EVER23110,Everest,2023,Spring,2,Acute mountain sickness
+EVER23121,Everest,2023,Spring,2,"Acute mountain sickness, Fall"
+EVER23130,Everest,2023,Spring,2,"Acute mountain sickness, Disappearance (unexplained)"
+EVER23146,Everest,2023,Spring,2,Disappearance (unexplained)
+EVER23147,Everest,2023,Spring,2,"Acute mountain sickness, Fall"
+EVER24103,Everest,2024,Spring,2,"Acute mountain sickness, Disappearance (unexplained)"
+EVER15125,Everest,2015,Spring,1,Avalanche
+EVER15162,Everest,2015,Spring,1,Avalanche
+EVER15168,Everest,2015,Spring,1,Avalanche
+LHOT15118,Lhotse,2015,Spring,1,Avalanche
+MANA15304,Manaslu,2015,Autumn,1,Acute mountain sickness
+DHA116103,Dhaulagiri I,2016,Spring,1,Acute mountain sickness
+DHA116107,Dhaulagiri I,2016,Spring,1,Disappearance (unexplained)
+LHOT16102,Lhotse,2016,Spring,1,Fall
+MANA16326,Manaslu,2016,Autumn,1,Fall
+DHA117104,Dhaulagiri I,2017,Spring,1,Exposure / frostbite
+EVER17111,Everest,2017,Spring,1,Illness (non-AMS)
+EVER17120,Everest,2017,Spring,1,Acute mountain sickness
+EVER17145,Everest,2017,Spring,1,Acute mountain sickness
+EVER17147,Everest,2017,Spring,1,Illness (non-AMS)
+EVER17148,Everest,2017,Spring,1,Exhaustion
+EVER17187,Everest,2017,Spring,1,Acute mountain sickness
+MANA17323,Manaslu,2017,Autumn,1,Acute mountain sickness
+CHOY18107,Cho Oyu,2018,Spring,1,Exhaustion
+DHA118105,Dhaulagiri I,2018,Spring,1,Fall
+DHA118302,Dhaulagiri I,2018,Autumn,1,Avalanche
+EVER18110,Everest,2018,Spring,1,Illness (non-AMS)
+EVER18121,Everest,2018,Spring,1,Fall
+EVER18124,Everest,2018,Spring,1,Crevasse
+EVER18159,Everest,2018,Spring,1,Fall
+EVER18166,Everest,2018,Spring,1,Exhaustion
+LHOT18125,Lhotse,2018,Spring,1,Acute mountain sickness
+MAKA18105,Makalu,2018,Spring,1,Illness (non-AMS)
+MANA18328,Manaslu,2018,Autumn,1,Other
+MANA18329,Manaslu,2018,Autumn,1,Fall
+ANN119101,Annapurna I,2019,Spring,1,Acute mountain sickness
+CHOY19101,Cho Oyu,2019,Spring,1,Crevasse
+EVER19114,Everest,2019,Spring,1,Acute mountain sickness
+EVER19117,Everest,2019,Spring,1,Acute mountain sickness
+EVER19118,Everest,2019,Spring,1,Acute mountain sickness
+EVER19119,Everest,2019,Spring,1,Fall
+EVER19126,Everest,2019,Spring,1,Exhaustion
+EVER19128,Everest,2019,Spring,1,Exhaustion
+EVER19133,Everest,2019,Spring,1,Exhaustion
+EVER19138,Everest,2019,Spring,1,Exhaustion
+EVER19139,Everest,2019,Spring,1,Acute mountain sickness
+EVER19160,Everest,2019,Spring,1,Fall
+EVER19173,Everest,2019,Spring,1,Exhaustion
+LHOT19108,Lhotse,2019,Spring,1,Acute mountain sickness
+MAKA19103,Makalu,2019,Spring,1,Exhaustion
+MANA19312,Manaslu,2019,Autumn,1,Exhaustion
+EVER21109,Everest,2021,Spring,1,Crevasse
+EVER21112,Everest,2021,Spring,1,Illness (non-AMS)
+EVER21128,Everest,2021,Spring,1,Acute mountain sickness
+MANA21319,Manaslu,2021,Autumn,1,Illness (non-AMS)
+DHA122102,Dhaulagiri I,2022,Spring,1,Exhaustion
+EVER22102,Everest,2022,Spring,1,Illness (non-AMS)
+EVER22115,Everest,2022,Spring,1,Acute mountain sickness
+EVER22123,Everest,2022,Spring,1,Fall
+KANG22103,Kangchenjunga,2022,Spring,1,Acute mountain sickness
+LHOT22120,Lhotse,2022,Spring,1,Avalanche
+MANA22307,Manaslu,2022,Autumn,1,Avalanche
+MANA22317,Manaslu,2022,Autumn,1,Fall
+MANA22333,Manaslu,2022,Autumn,1,Avalanche
+ANN123103,Annapurna I,2023,Spring,1,Acute mountain sickness
+DHA123304,Dhaulagiri I,2023,Autumn,1,Fall
+EVER23104,Everest,2023,Spring,1,Acute mountain sickness
+EVER23106,Everest,2023,Spring,1,Acute mountain sickness
+EVER23116,Everest,2023,Spring,1,Fall
+EVER23137,Everest,2023,Spring,1,Acute mountain sickness
+EVER23144,Everest,2023,Spring,1,Illness (non-AMS)
+KANG23104,Kangchenjunga,2023,Spring,1,Acute mountain sickness
+EVER24135,Everest,2024,Spring,1,Acute mountain sickness
+LHOT24110,Lhotse,2024,Spring,1,Acute mountain sickness
+MAKA24102,Makalu,2024,Spring,1,Acute mountain sickness
+MAKA24105,Makalu,2024,Spring,1,Acute mountain sickness

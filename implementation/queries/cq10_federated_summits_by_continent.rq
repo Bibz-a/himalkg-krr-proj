@@ -1,0 +1,30 @@
+# CQ10 (federated) How many summits were made by citizens of each continent?
+# Federated: continent (P30) of each citizenship country is fetched from Wikidata
+# through the owl:sameAs links. Countries on two continents (Russia, Turkey, ...)
+# count for both; dual citizens count for each country.
+PREFIX hkg:     <http://himalkg.org/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX country: <http://himalkg.org/resource/country/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT ?continent (SUM(?n) AS ?summits)
+WHERE {
+  {
+    SELECT ?wdCountry (COUNT(?m) AS ?n)
+    WHERE {
+      ?m hkg:summited true ; hkg:ofPerson/hkg:citizenOf ?c .
+      ?c owl:sameAs ?wdCountry .
+      FILTER(STRSTARTS(STR(?wdCountry), "http://www.wikidata.org/entity/"))
+    }
+    GROUP BY ?wdCountry
+  }
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wdCountry wdt:P30 ?cont .
+    ?cont rdfs:label ?continent .
+    FILTER(LANG(?continent) = "en")
+  }
+}
+GROUP BY ?continent
+ORDER BY DESC(?summits)

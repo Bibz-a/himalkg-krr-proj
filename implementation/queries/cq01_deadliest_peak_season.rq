@@ -1,0 +1,21 @@
+# CQ1  Which peak and season is deadliest?
+# Uses: asserted data only (hkg:diedOf).
+PREFIX hkg:     <http://himalkg.org/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX country: <http://himalkg.org/resource/country/>
+
+SELECT ?peak ?season
+       (COUNT(DISTINCT ?m) AS ?memberships)
+       (COUNT(DISTINCT ?d) AS ?deaths)
+       (ROUND(1000 * COUNT(DISTINCT ?d) / COUNT(DISTINCT ?m)) / 10 AS ?deathRatePct)
+WHERE {
+  ?e a hkg:Expedition ;
+     hkg:onPeak ?k ; hkg:inSeason ?s ; hkg:hasMembership ?m .
+  ?k rdfs:label ?peak .
+  ?s rdfs:label ?season .
+  OPTIONAL { ?m hkg:diedOf ?cause . BIND(?m AS ?d) }
+}
+GROUP BY ?peak ?season
+ORDER BY DESC(?deathRatePct) DESC(?deaths)

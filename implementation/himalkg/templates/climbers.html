@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Climbers{% endblock %}
+{% block content %}
+<h1>Climbers</h1>
+<p class="sub">Search the people in the graph. A person is identified by name + year of birth, so one page gathers
+  all of their expeditions across peaks. People linked to Wikidata are marked.</p>
+<form class="filters" method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="e.g. Kami Rita, Cool, Revol" style="width:320px" autofocus>
+  <button type="submit">Search</button>
+</form>
+{% if q and q|length < 2 %}<p class="muted">Type at least two characters.</p>{% endif %}
+{% if rows %}
+<div class="card scroll">
+  <table>
+    <thead><tr><th>Name</th><th class="num">Born</th><th class="num">Expeditions</th><th class="num">Summits</th><th>Wikidata</th></tr></thead>
+    <tbody>{% for r in rows %}
+      <tr><td><a href="{{ r.href }}">{{ r.name }}</a></td><td class="num">{{ r.yob }}</td><td class="num">{{ r.exps }}</td>
+        <td class="num">{{ r.summits }}</td>
+        <td>{% if r.wikidata %}<a href="{{ r.wikidata }}" target="_blank" rel="noopener">{{ r.wikidata.rsplit('/',1)[1] }}</a>{% endif %}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+</div>
+<p class="muted">{{ rows|length }} result(s){% if rows|length == 200 %} (first 200){% endif %}.</p>
+{% elif q|length >= 2 %}<p class="muted">No one matches "{{ q }}".</p>{% endif %}
+{% endblock %}

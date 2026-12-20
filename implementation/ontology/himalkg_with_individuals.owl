@@ -1,0 +1,1331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:hkg="http://himalkg.org/ontology#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+   xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Himal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Himal</rdfs:label>
+    <rdfs:comment xml:lang="en">A Himalayan mountain range / sub-range used by the Himalayan Database to group peaks.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b101">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#FallingRockIce"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b102"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b22">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:withRestrictions rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b24"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <dcterms:title xml:lang="en">HimalKG: Himalayan Expeditions Ontology</dcterms:title>
+    <dcterms:description xml:lang="en">Ontology for expeditions to Nepal's eight-thousand-metre peaks, built from the Himalayan Database (Kaggle CSV export). Models expeditions, peaks, routes, agencies, people and their per-expedition memberships, with defined classes for success, fatality, winter, commercial, oxygenless and staff categories.</dcterms:description>
+    <dcterms:creator>Maimoona Saboor (2024270)</dcterms:creator>
+    <dcterms:creator>Labiba Ahmad (2024260)</dcterms:creator>
+    <dcterms:source rdf:resource="https://www.kaggle.com/datasets/siddharth0935/himalayan-expeditions"/>
+    <dcterms:license rdf:resource="http://creativecommons.org/publicdomain/zero/1.0/"/>
+    <owl:versionInfo>1.0</owl:versionInfo>
+    <rdfs:comment xml:lang="en">AI311 Knowledge Representation and Problem Solving, Fall 2026.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/route/EVER-s-col-se-ridge">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Route"/>
+    <rdfs:label>S Col-SE Ridge (Everest)</rdfs:label>
+    <hkg:routeName>S Col-SE Ridge</hkg:routeName>
+    <hkg:routeOn rdf:resource="http://himalkg.org/resource/peak/EVER"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b43">
+    <rdf:first rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b41"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/person/elisabeth-marie-bernadette-revol-1979">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Person"/>
+    <hkg:name>Elisabeth Marie Bernadette Revol</hkg:name>
+    <rdfs:label>Elisabeth Marie Bernadette Revol (1979)</rdfs:label>
+    <hkg:sex>F</hkg:sex>
+    <hkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1979</hkg:birthYear>
+    <hkg:citizenOf rdf:resource="http://himalkg.org/resource/country/france"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b88">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Summer"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b89"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#firstAscentYear">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">first ascent year</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/himal/khumbu">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Himal"/>
+    <rdfs:label>Khumbu</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b81">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b82"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#SupportMembership">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdfs:label xml:lang="en">Support membership</rdfs:label>
+    <rdfs:comment xml:lang="en">Non-hired member in a support role: doctor, cameraman, base-camp manager, cook, etc.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/route/MANA-ne-face">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Route"/>
+    <rdfs:label>NE Face (Manaslu)</rdfs:label>
+    <hkg:routeName>NE Face</hkg:routeName>
+    <hkg:routeOn rdf:resource="http://himalkg.org/resource/peak/MANA"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#DeathCause">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b57"/>
+    <rdfs:label xml:lang="en">Death cause</rdfs:label>
+    <rdfs:comment xml:lang="en">Defined (enumeration): the eleven primary causes of death used by the Himalayan Database.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#heightM">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">height (m)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Agency">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://schema.org/Organization"/>
+    <rdfs:label xml:lang="en">Agency</rdfs:label>
+    <rdfs:comment xml:lang="en">Trekking / expedition agency that organises an expedition.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b86">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b87"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b92">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#AMS"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b93"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Fall">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#DeathCause"/>
+    <rdfs:label xml:lang="en">Fall</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b102">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#OtherCause"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://himalkg.org/ontology#inSeason"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="http://himalkg.org/ontology#Season"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/person/dorje-gyalzen-sherpa-1982">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Person"/>
+    <hkg:name>Dorje Gyalzen Sherpa</hkg:name>
+    <rdfs:label>Dorje Gyalzen Sherpa (1982)</rdfs:label>
+    <hkg:sex>M</hkg:sex>
+    <hkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1982</hkg:birthYear>
+    <hkg:citizenOf rdf:resource="http://himalkg.org/resource/country/nepal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#totalDays">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">total days</rdfs:label>
+    <rdfs:comment xml:lang="en">Days from base camp to termination.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b26">
+    <rdf:first rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b21"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/peak/ANN1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:label>Annapurna I</rdfs:label>
+    <hkg:peakCode>ANN1</hkg:peakCode>
+    <hkg:heightM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8091</hkg:heightM>
+    <hkg:firstAscentYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1950</hkg:firstAscentYear>
+    <hkg:inHimal rdf:resource="http://himalkg.org/resource/himal/annapurna"/>
+    <hkg:hasHostCountry rdf:resource="http://himalkg.org/resource/country/nepal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/expedition/MANA15101">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:label>MANA15101: Manaslu Spring 2015</rdfs:label>
+    <hkg:expId>MANA15101</hkg:expId>
+    <hkg:year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</hkg:year>
+    <hkg:totalDays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">27</hkg:totalDays>
+    <hkg:highpointM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8163</hkg:highpointM>
+    <hkg:onPeak rdf:resource="http://himalkg.org/resource/peak/MANA"/>
+    <hkg:inSeason rdf:resource="http://himalkg.org/ontology#Spring"/>
+    <hkg:climbedFrom rdf:resource="http://himalkg.org/resource/country/nepal"/>
+    <hkg:organisedBy rdf:resource="http://himalkg.org/resource/agency/cho-oyu-trekking"/>
+    <hkg:followsRoute rdf:resource="http://himalkg.org/resource/route/MANA-ne-face"/>
+    <hkg:onCommercialRoute rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:onCommercialRoute>
+    <hkg:terminatedBy rdf:resource="http://himalkg.org/resource/termination/success-main-peak"/>
+    <hkg:hasMembership rdf:resource="http://himalkg.org/resource/membership/MANA15101-1"/>
+    <hkg:hasMembership rdf:resource="http://himalkg.org/resource/membership/MANA15101-2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/membership/MANA15101-1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#LeaderMembership"/>
+    <hkg:ofPerson rdf:resource="http://himalkg.org/resource/person/peter-hamor-1964"/>
+    <hkg:roleTitle>Leader</hkg:roleTitle>
+    <hkg:summited rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hkg:summited>
+    <hkg:usedOxygen rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hkg:usedOxygen>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b49">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://himalkg.org/ontology#diedOf"/>
+    <owl:someValuesFrom rdf:resource="http://himalkg.org/ontology#DeathCause"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/membership/MANA15101-2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#ClimberMembership"/>
+    <hkg:ofPerson rdf:resource="http://himalkg.org/resource/person/pavel-bem-1963"/>
+    <hkg:roleTitle>Climber</hkg:roleTitle>
+    <hkg:summited rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:summited>
+    <hkg:usedOxygen rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hkg:usedOxygen>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#StaffMembership">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b33"/>
+    <rdfs:label xml:lang="en">Staff membership</rdfs:label>
+    <rdfs:comment xml:lang="en">Defined (union): hired or support personnel.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b90">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Winter"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b85">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#SupportMembership"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Peak">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://dbpedia.org/ontology/Mountain"/>
+    <rdfs:subClassOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b19"/>
+    <rdfs:label xml:lang="en">Peak</rdfs:label>
+    <rdfs:comment xml:lang="en">A summit listed in the Himalayan Database (one row of peaks.csv).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/route/ANN1-n-face">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Route"/>
+    <rdfs:label>N Face (Annapurna I)</rdfs:label>
+    <hkg:routeName>N Face</hkg:routeName>
+    <hkg:routeOn rdf:resource="http://himalkg.org/resource/peak/ANN1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/person/samuli-mansikka-1978">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Person"/>
+    <hkg:name>Samuli Mansikka</hkg:name>
+    <rdfs:label>Samuli Mansikka (1978)</rdfs:label>
+    <skos:altLabel>Mika</skos:altLabel>
+    <hkg:sex>M</hkg:sex>
+    <hkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1978</hkg:birthYear>
+    <hkg:citizenOf rdf:resource="http://himalkg.org/resource/country/finland"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/peak/AMAD">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:label>Ama Dablam</rdfs:label>
+    <hkg:peakCode>AMAD</hkg:peakCode>
+    <hkg:heightM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6814</hkg:heightM>
+    <hkg:firstAscentYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1961</hkg:firstAscentYear>
+    <hkg:inHimal rdf:resource="http://himalkg.org/resource/himal/khumbu"/>
+    <hkg:hasHostCountry rdf:resource="http://himalkg.org/resource/country/nepal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#summited">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="en">summited</rdfs:label>
+    <rdfs:comment xml:lang="en">TRUE if the member reached the main summit (disproved claims count as FALSE). Functional, which is what makes the NonSummitMembership complement provable.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b100">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#IcefallCollapse"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b101"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#citizenOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Person"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label xml:lang="en">citizen of</rdfs:label>
+    <rdfs:comment xml:lang="en">Not functional: dual citizenships (e.g. Turkey/USA) are recorded.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#routeOn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Route"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:label xml:lang="en">route on</rdfs:label>
+    <rdfs:comment xml:lang="en">The peak a route climbs. Functional.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nf810559c70154f68a9c3559824999452b2">
+    <rdf:first rdf:resource="http://himalkg.org/resource/country/nepal"/>
+    <rdf:rest rdf:nodeID="nf810559c70154f68a9c3559824999452b3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/peak/MANA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:label>Manaslu</rdfs:label>
+    <hkg:peakCode>MANA</hkg:peakCode>
+    <hkg:heightM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8163</hkg:heightM>
+    <hkg:firstAscentYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1956</hkg:firstAscentYear>
+    <hkg:inHimal rdf:resource="http://himalkg.org/resource/himal/manaslu-mansiri"/>
+    <hkg:hasHostCountry rdf:resource="http://himalkg.org/resource/country/nepal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#CommercialExpedition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b15"/>
+    <rdfs:label xml:lang="en">Commercial expedition</rdfs:label>
+    <rdfs:comment xml:lang="en">Defined: an expedition flagged as climbing on a commercial route (comrte = TRUE).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b20">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b25"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b74">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b75"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#LeaderMembership">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdfs:label xml:lang="en">Leader membership</rdfs:label>
+    <rdfs:comment xml:lang="en">Expedition leader, co-leader or deputy leader (not hired).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#OxygenlessSummit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b44"/>
+    <rdfs:label xml:lang="en">Oxygenless summit</rdfs:label>
+    <rdfs:comment xml:lang="en">Defined (intersection): a summit made with usedOxygen explicitly false. Members with unknown oxygen use are, correctly, not classified.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/expedition/EVER19107">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:label>EVER19107: Everest Spring 2019</rdfs:label>
+    <hkg:expId>EVER19107</hkg:expId>
+    <hkg:year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2019</hkg:year>
+    <hkg:totalDays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">26</hkg:totalDays>
+    <hkg:highpointM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8849</hkg:highpointM>
+    <hkg:onPeak rdf:resource="http://himalkg.org/resource/peak/EVER"/>
+    <hkg:inSeason rdf:resource="http://himalkg.org/ontology#Spring"/>
+    <hkg:climbedFrom rdf:resource="http://himalkg.org/resource/country/nepal"/>
+    <hkg:organisedBy rdf:resource="http://himalkg.org/resource/agency/himalayan-guides"/>
+    <hkg:followsRoute rdf:resource="http://himalkg.org/resource/route/EVER-s-col-se-ridge"/>
+    <hkg:onCommercialRoute rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:onCommercialRoute>
+    <hkg:terminatedBy rdf:resource="http://himalkg.org/resource/termination/success-main-peak"/>
+    <hkg:hasMembership rdf:resource="http://himalkg.org/resource/membership/EVER19107-1"/>
+    <hkg:hasMembership rdf:resource="http://himalkg.org/resource/membership/EVER19107-3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b28">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://himalkg.org/ontology#hasHostCountry"/>
+    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+    <owl:onClass rdf:resource="http://himalkg.org/ontology#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/expedition/ANN115101">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:label>ANN115101: Annapurna I Spring 2015</rdfs:label>
+    <hkg:expId>ANN115101</hkg:expId>
+    <hkg:year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</hkg:year>
+    <hkg:totalDays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">26</hkg:totalDays>
+    <hkg:highpointM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8091</hkg:highpointM>
+    <hkg:onPeak rdf:resource="http://himalkg.org/resource/peak/ANN1"/>
+    <hkg:inSeason rdf:resource="http://himalkg.org/ontology#Spring"/>
+    <hkg:climbedFrom rdf:resource="http://himalkg.org/resource/country/nepal"/>
+    <hkg:organisedBy rdf:resource="http://himalkg.org/resource/agency/dreamers-destination-treks"/>
+    <hkg:followsRoute rdf:resource="http://himalkg.org/resource/route/ANN1-n-face"/>
+    <hkg:onCommercialRoute rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hkg:onCommercialRoute>
+    <hkg:terminatedBy rdf:resource="http://himalkg.org/resource/termination/success-main-peak"/>
+    <hkg:hasMembership rdf:resource="http://himalkg.org/resource/membership/ANN115101-6"/>
+    <hkg:hasMembership rdf:resource="http://himalkg.org/resource/membership/ANN115101-13"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b39">
+    <rdf:first rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b37"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#onPeak">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:label xml:lang="en">on peak</rdfs:label>
+    <rdfs:comment xml:lang="en">The peak an expedition attempted. Functional.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b89">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Autumn"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b90"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Person (FOAF)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#hasSummited">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Person"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:label xml:lang="en">has summited</rdfs:label>
+    <rdfs:comment xml:lang="en">Derived by the SWRL rule SummitMembership(?m) ^ ofPerson(?m,?p) ^ membershipOf(?m,?e) ^ onPeak(?e,?k) -&gt; hasSummited(?p,?k). Not asserted in the data.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/membership/ANN115101-6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#ClimberMembership"/>
+    <hkg:ofPerson rdf:resource="http://himalkg.org/resource/person/samuli-mansikka-1978"/>
+    <hkg:roleTitle>Climber</hkg:roleTitle>
+    <hkg:summited rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:summited>
+    <hkg:usedOxygen rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hkg:usedOxygen>
+    <hkg:diedOf rdf:resource="http://himalkg.org/ontology#Fall"/>
+    <hkg:deathHeightM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7400</hkg:deathHeightM>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#deathHeightM">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">death height (m)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/termination/success-main-peak">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#TerminationReason"/>
+    <rdfs:label>Success (main peak)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#routeName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Route"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">route name</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b83">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#ClimberMembership"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b84"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b76">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b77"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b5">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b10">
+    <rdf:first rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b8"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/person/kenton-edward-cool-1973">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Person"/>
+    <hkg:name>Kenton Edward Cool</hkg:name>
+    <rdfs:label>Kenton Edward Cool (1973)</rdfs:label>
+    <hkg:sex>M</hkg:sex>
+    <hkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1973</hkg:birthYear>
+    <hkg:citizenOf rdf:resource="http://himalkg.org/resource/country/uk"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#DeceasedMembership">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b48"/>
+    <rdfs:label xml:lang="en">Deceased membership</rdfs:label>
+    <rdfs:comment xml:lang="en">Defined (range restriction): a membership during which the person died of some death cause.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://himalkg.org/ontology#hasMembership"/>
+    <owl:someValuesFrom rdf:resource="http://himalkg.org/ontology#SummitMembership"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b55">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Autumn"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b56"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#diedOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#DeathCause"/>
+    <rdfs:label xml:lang="en">died of</rdfs:label>
+    <rdfs:comment xml:lang="en">Primary cause of death.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/country/slovakia">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label>Slovakia</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/expedition/MANA16401">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:label>MANA16401: Manaslu Winter 2016</rdfs:label>
+    <hkg:expId>MANA16401</hkg:expId>
+    <hkg:year rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2016</hkg:year>
+    <hkg:totalDays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">23</hkg:totalDays>
+    <hkg:highpointM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7300</hkg:highpointM>
+    <hkg:onPeak rdf:resource="http://himalkg.org/resource/peak/MANA"/>
+    <hkg:inSeason rdf:resource="http://himalkg.org/ontology#Winter"/>
+    <hkg:climbedFrom rdf:resource="http://himalkg.org/resource/country/nepal"/>
+    <hkg:organisedBy rdf:resource="http://himalkg.org/resource/agency/satori-adventures"/>
+    <hkg:followsRoute rdf:resource="http://himalkg.org/resource/route/MANA-ne-face"/>
+    <hkg:onCommercialRoute rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:onCommercialRoute>
+    <hkg:terminatedBy rdf:resource="http://himalkg.org/resource/termination/bad-conditions-deep-snow-avalanching-falling-ice-or-rock"/>
+    <hkg:hasMembership rdf:resource="http://himalkg.org/resource/membership/MANA16401-1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b18">
+    <rdf:first rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b16"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b29">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b30"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#hasMembership">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <owl:inverseOf rdf:resource="http://himalkg.org/ontology#membershipOf"/>
+    <rdfs:label xml:lang="en">has membership</rdfs:label>
+    <rdfs:comment xml:lang="en">Inverse functional: a membership belongs to at most one expedition.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/agency/cho-oyu-trekking">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Agency"/>
+    <rdfs:label>Cho Oyu Trekking</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/person/pavel-bem-1963">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Person"/>
+    <hkg:name>Pavel Bem</hkg:name>
+    <rdfs:label>Pavel Bem (1963)</rdfs:label>
+    <hkg:sex>M</hkg:sex>
+    <hkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1963</hkg:birthYear>
+    <hkg:citizenOf rdf:resource="http://himalkg.org/resource/country/czech-republic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Country">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://schema.org/Country"/>
+    <rdfs:label xml:lang="en">Country</rdfs:label>
+    <rdfs:comment xml:lang="en">A country, as citizenship of a person, host of a peak, or permit-issuing side of an expedition.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b96">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Illness"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b97"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#TransborderPeak">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b27"/>
+    <rdfs:label xml:lang="en">Transborder peak</rdfs:label>
+    <rdfs:comment xml:lang="en">Defined (cardinality restriction): a peak hosted by at least two distinct countries. Requires the country individuals to be declared owl:AllDifferent, because OWL makes no unique-name assumption.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b80">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#TerminationReason"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b87">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Spring"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b88"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b71">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b72"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b68">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#OtherCause"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b36">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b38"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#roleTitle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">role title</rdfs:label>
+    <rdfs:comment xml:lang="en">Original free-text status from the source (e.g. 'H-A Worker'), kept for provenance.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b42">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b43"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/person/pema-chhiring-sherpa-1980">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Person"/>
+    <hkg:name>Pema Chhiring Sherpa</hkg:name>
+    <rdfs:label>Pema Chhiring Sherpa (1980)</rdfs:label>
+    <skos:altLabel>Pemba</skos:altLabel>
+    <hkg:sex>M</hkg:sex>
+    <hkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1980</hkg:birthYear>
+    <hkg:citizenOf rdf:resource="http://himalkg.org/resource/country/nepal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/agency/dreamers-destination-treks">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Agency"/>
+    <rdfs:label>Dreamers Destination Treks</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b54">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Summer"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b55"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b79">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#DeathCause"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b80"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <rdfs:label xml:lang="en">Person</rdfs:label>
+    <rdfs:comment xml:lang="en">A human being who took part in one or more expeditions. Identified by cleaned name + year of birth.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/country/china">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label>China</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b62">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Illness"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b63"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#usedOxygen">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="en">used oxygen</rdfs:label>
+    <rdfs:comment xml:lang="en">Asserted only when the source states it (mo2used / mo2none). Absent = unknown.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b44">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b46"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#membershipOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:label xml:lang="en">membership of</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b37">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://himalkg.org/ontology#summited"/>
+    <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/termination/bad-conditions-deep-snow-avalanching-falling-ice-or-rock">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#TerminationReason"/>
+    <rdfs:label>Bad conditions (deep snow, avalanching, falling ice, or rock)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Crevasse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#DeathCause"/>
+    <rdfs:label xml:lang="en">Crevasse</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b78">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Season"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b79"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b9"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b32">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://himalkg.org/ontology#membershipOf"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="http://himalkg.org/ontology#Expedition"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#ClimberMembership">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdfs:label xml:lang="en">Climber membership</rdfs:label>
+    <rdfs:comment xml:lang="en">A regular, non-hired, non-leading climbing member.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/himal/annapurna">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Himal"/>
+    <rdfs:label>Annapurna</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#EightThousander">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b20"/>
+    <rdfs:label xml:lang="en">Eight-thousander</rdfs:label>
+    <rdfs:comment xml:lang="en">Defined (datatype facet restriction): a peak whose height is at least 8000 m.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b9">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b10"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b41">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:complementOf rdf:resource="http://himalkg.org/ontology#SummitMembership"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#AMS">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#DeathCause"/>
+    <rdfs:label xml:lang="en">Acute mountain sickness</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/person/peter-hamor-1964">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Person"/>
+    <hkg:name>Peter Hamor</hkg:name>
+    <rdfs:label>Peter Hamor (1964)</rdfs:label>
+    <hkg:sex>M</hkg:sex>
+    <hkg:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1964</hkg:birthYear>
+    <hkg:citizenOf rdf:resource="http://himalkg.org/resource/country/slovakia"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#birthYear">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">birth year</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b19">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://himalkg.org/ontology#hasHostCountry"/>
+    <owl:someValuesFrom rdf:resource="http://himalkg.org/ontology#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nf810559c70154f68a9c3559824999452b3">
+    <rdf:first rdf:resource="http://himalkg.org/resource/country/china"/>
+    <rdf:rest rdf:nodeID="nf810559c70154f68a9c3559824999452b4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#summitDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdfs:label xml:lang="en">summit date</rdfs:label>
+    <rdfs:comment xml:lang="en">Date of the member's first summit, as an xsd:date literal. No rdfs:range is declared because xsd:date is not in the OWL 2 datatype map and would make OWL 2 reasoners (HermiT) reject the ontology.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b52">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b53"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b6">
+    <rdf:first rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b4"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#WinterExpedition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b11"/>
+    <rdfs:label xml:lang="en">Winter expedition</rdfs:label>
+    <rdfs:comment xml:lang="en">Defined: an expedition in the Winter season.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b47">
+    <rdf:first rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b45"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#terminatedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#TerminationReason"/>
+    <rdfs:label xml:lang="en">terminated by</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b45">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://himalkg.org/ontology#usedOxygen"/>
+    <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/membership/ANN115101-13">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#HiredMembership"/>
+    <hkg:ofPerson rdf:resource="http://himalkg.org/resource/person/pema-chhiring-sherpa-1980"/>
+    <hkg:roleTitle>H-A Worker</hkg:roleTitle>
+    <hkg:summited rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:summited>
+    <hkg:usedOxygen rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:usedOxygen>
+    <hkg:diedOf rdf:resource="http://himalkg.org/ontology#Fall"/>
+    <hkg:deathHeightM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7400</hkg:deathHeightM>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#climbedFrom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label xml:lang="en">climbed from</rdfs:label>
+    <rdfs:comment xml:lang="en">Host country of the expedition's permit, i.e. the side the peak was climbed from (Nepal or China). Kept separate from hasHostCountry because it relates an expedition, not a peak.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b23">
+    <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8000</xsd:minInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#name">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://xmlns.com/foaf/0.1/name"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">name</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b75">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Person"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b76"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Spring">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Season"/>
+    <rdfs:label xml:lang="en">Spring</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Exposure">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#DeathCause"/>
+    <rdfs:label xml:lang="en">Exposure / frostbite</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b56">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Winter"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/membership/MANA16401-1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#LeaderMembership"/>
+    <hkg:ofPerson rdf:resource="http://himalkg.org/resource/person/elisabeth-marie-bernadette-revol-1979"/>
+    <hkg:roleTitle>Leader</hkg:roleTitle>
+    <hkg:summited rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hkg:summited>
+    <hkg:usedOxygen rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</hkg:usedOxygen>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#sex">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">sex</rdfs:label>
+    <rdfs:comment xml:lang="en">M, F or X as recorded.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#organisedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#Agency"/>
+    <rdfs:label xml:lang="en">organised by</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#year">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">year</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b99">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Crevasse"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b100"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b58">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#AMS"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b59"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#peakCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">peak code</rdfs:label>
+    <rdfs:comment xml:lang="en">Himalayan Database peak ID, e.g. EVER.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b16">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://himalkg.org/ontology#onCommercialRoute"/>
+    <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Exhaustion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#DeathCause"/>
+    <rdfs:label xml:lang="en">Exhaustion</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/country/czech-republic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label>Czech Republic</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://himalkg.org/ontology#hasMembership"/>
+    <owl:someValuesFrom rdf:resource="http://himalkg.org/ontology#DeceasedMembership"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/agency/satori-adventures">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Agency"/>
+    <rdfs:label>Satori Adventures</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b14">
+    <rdf:first rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b12"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Summer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Season"/>
+    <rdfs:label xml:lang="en">Summer</rdfs:label>
+    <rdfs:comment xml:lang="en">Monsoon season. No expeditions in the 2015-2024 eight-thousander subset, but kept so the enumeration is complete.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#TerminationReason">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Termination reason</rdfs:label>
+    <rdfs:comment xml:lang="en">The primary reason an expedition ended (success, weather, conditions, illness, ...).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#highpointM">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">high point (m)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#FatalExpedition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b7"/>
+    <rdfs:label xml:lang="en">Fatal expedition</rdfs:label>
+    <rdfs:comment xml:lang="en">Defined: an expedition on which at least one member (hired or not) died.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/peak/EVER">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:label>Everest</rdfs:label>
+    <hkg:peakCode>EVER</hkg:peakCode>
+    <hkg:heightM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8849</hkg:heightM>
+    <hkg:firstAscentYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1953</hkg:firstAscentYear>
+    <hkg:inHimal rdf:resource="http://himalkg.org/resource/himal/khumbu"/>
+    <hkg:hasHostCountry rdf:resource="http://himalkg.org/resource/country/nepal"/>
+    <hkg:hasHostCountry rdf:resource="http://himalkg.org/resource/country/china"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Expedition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://schema.org/Event"/>
+    <rdfs:subClassOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b1"/>
+    <rdfs:subClassOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b2"/>
+    <rdfs:label xml:lang="en">Expedition</rdfs:label>
+    <rdfs:comment xml:lang="en">One team's permitted attempt on one peak in one season (one row of exped.csv).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#SuccessfulExpedition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b3"/>
+    <rdfs:label xml:lang="en">Successful expedition</rdfs:label>
+    <rdfs:comment xml:lang="en">Defined: an expedition with at least one member who reached the main summit.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nf810559c70154f68a9c3559824999452b8">
+    <rdf:first rdf:resource="http://himalkg.org/resource/country/france"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b33">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b34"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/membership/EVER19107-3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#HiredMembership"/>
+    <hkg:ofPerson rdf:resource="http://himalkg.org/resource/person/dorje-gyalzen-sherpa-1982"/>
+    <hkg:roleTitle>H-A Worker</hkg:roleTitle>
+    <hkg:summited rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:summited>
+    <hkg:usedOxygen rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:usedOxygen>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/country/nepal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label>Nepal</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b12">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://himalkg.org/ontology#inSeason"/>
+    <owl:hasValue rdf:resource="http://himalkg.org/ontology#Winter"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b30">
+    <rdf:first rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b28"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#HiredMembership">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdfs:label xml:lang="en">Hired membership</rdfs:label>
+    <rdfs:comment xml:lang="en">Hired high-altitude personnel (e.g. H-A workers, sirdars, guides employed by the expedition).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Illness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#DeathCause"/>
+    <rdfs:label xml:lang="en">Illness (non-AMS)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#inHimal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#Himal"/>
+    <rdfs:label xml:lang="en">in himal</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b93">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Avalanche"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b94"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#followsRoute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#Route"/>
+    <rdfs:label xml:lang="en">follows route</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nf810559c70154f68a9c3559824999452b7">
+    <rdf:first rdf:resource="http://himalkg.org/resource/country/slovakia"/>
+    <rdf:rest rdf:nodeID="nf810559c70154f68a9c3559824999452b8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b70">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b71"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Membership">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b31"/>
+    <rdfs:subClassOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b32"/>
+    <rdfs:label xml:lang="en">Membership</rdfs:label>
+    <rdfs:comment xml:lang="en">Reification of one person's participation in one expedition (one row of members.csv). Carries the per-expedition facts: role, summit, oxygen, death.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/country/france">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label>France</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/agency/himalayan-guides">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Agency"/>
+    <rdfs:label>Himalayan Guides</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#onCommercialRoute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="en">on commercial route</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/himal/manaslu-mansiri">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Himal"/>
+    <rdfs:label>Manaslu/Mansiri</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://himalkg.org/ontology#onPeak"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="http://himalkg.org/ontology#Peak"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b15">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b17"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b48">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b50"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b59">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Avalanche"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b60"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nf810559c70154f68a9c3559824999452b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="nf810559c70154f68a9c3559824999452b2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b82">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#LeaderMembership"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b83"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Winter">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Season"/>
+    <rdfs:label xml:lang="en">Winter</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Season">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b52"/>
+    <rdfs:label xml:lang="en">Season</rdfs:label>
+    <rdfs:comment xml:lang="en">Defined (enumeration): the four Himalayan climbing seasons.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#inSeason">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#Season"/>
+    <rdfs:label xml:lang="en">in season</rdfs:label>
+    <rdfs:comment xml:lang="en">Season of the expedition. Functional.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#OtherCause">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#DeathCause"/>
+    <rdfs:label xml:lang="en">Other</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b66">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#IcefallCollapse"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b67"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#IcefallCollapse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#DeathCause"/>
+    <rdfs:label xml:lang="en">Icefall collapse</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#SummitMembership">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b36"/>
+    <rdfs:label xml:lang="en">Summit membership</rdfs:label>
+    <rdfs:comment xml:lang="en">Defined: a membership whose person reached the main summit.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/source">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b72">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Himal"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b73"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b65">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Crevasse"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b66"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b31">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://himalkg.org/ontology#ofPerson"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="http://himalkg.org/ontology#Person"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b34">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#HiredMembership"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b35"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b67">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#FallingRockIce"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b68"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b38">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b39"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Avalanche">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#DeathCause"/>
+    <rdfs:label xml:lang="en">Avalanche</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#hasHostCountry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label xml:lang="en">has host country</rdfs:label>
+    <rdfs:comment xml:lang="en">Country in whose territory (or on whose border) the peak lies.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Route">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Route</rdfs:label>
+    <rdfs:comment xml:lang="en">A named climbing route on a specific peak (e.g. S Col-SE Ridge on Everest).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b77">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Agency"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b78"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b84">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#HiredMembership"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b85"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b69">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b70"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#expId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">expedition ID</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/title">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b27">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b29"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b50">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b51"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nf810559c70154f68a9c3559824999452b4">
+    <rdf:first rdf:resource="http://himalkg.org/resource/country/uk"/>
+    <rdf:rest rdf:nodeID="nf810559c70154f68a9c3559824999452b5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#FallingRockIce">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#DeathCause"/>
+    <rdfs:label xml:lang="en">Falling rock / ice</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b46">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#SummitMembership"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b47"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nf810559c70154f68a9c3559824999452b6">
+    <rdf:first rdf:resource="http://himalkg.org/resource/country/czech-republic"/>
+    <rdf:rest rdf:nodeID="nf810559c70154f68a9c3559824999452b7"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/membership/EVER19107-1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#LeaderMembership"/>
+    <hkg:ofPerson rdf:resource="http://himalkg.org/resource/person/kenton-edward-cool-1973"/>
+    <hkg:roleTitle>Leader</hkg:roleTitle>
+    <hkg:summited rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:summited>
+    <hkg:usedOxygen rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hkg:usedOxygen>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b94">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Fall"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b95"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b61">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Exhaustion"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b62"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://schema.org/Event">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Event (schema.org)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#ofPerson">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://himalkg.org/ontology#Membership"/>
+    <rdfs:range rdf:resource="http://himalkg.org/ontology#Person"/>
+    <rdfs:label xml:lang="en">of person</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b13">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b14"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#NonSummitMembership">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b40"/>
+    <rdfs:label xml:lang="en">Non-summit membership</rdfs:label>
+    <rdfs:comment xml:lang="en">Defined (complement): a membership that is not a summit membership. Because summited is functional, an explicit summited = false lets the reasoner prove membership here despite the open-world assumption.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/country/finland">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label>Finland</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b21">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://himalkg.org/ontology#heightM"/>
+    <owl:someValuesFrom rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b22"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b64">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Exposure"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b65"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Disappearance">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#DeathCause"/>
+    <rdfs:label xml:lang="en">Disappearance (unexplained)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b11">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b13"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b24">
+    <rdf:first rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b23"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b25">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Peak"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b26"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b91">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b92"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b73">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Route"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b74"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b17">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Expedition"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b18"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/resource/country/uk">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Country"/>
+    <rdfs:label>UK</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://schema.org/Organization">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Organization (schema.org)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nf810559c70154f68a9c3559824999452b5">
+    <rdf:first rdf:resource="http://himalkg.org/resource/country/finland"/>
+    <rdf:rest rdf:nodeID="nf810559c70154f68a9c3559824999452b6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b97">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Disappearance"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b98"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b98">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Exposure"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b99"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b51">
+    <rdf:first rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b49"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b63">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Disappearance"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b64"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#altLabel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b35">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#SupportMembership"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://schema.org/Country">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Country (schema.org)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b60">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Fall"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b61"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b40">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b42"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b95">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Exhaustion"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b96"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#closeMatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/license">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/name">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b53">
+    <rdf:first rdf:resource="http://himalkg.org/ontology#Spring"/>
+    <rdf:rest rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b54"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b57">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n401e7d2bcfaf4b49bbdf3500eb8a6c65b58"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://himalkg.org/ontology#Autumn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://himalkg.org/ontology#Season"/>
+    <rdfs:label xml:lang="en">Autumn</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/creator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dbpedia.org/ontology/Mountain">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Mountain (DBpedia ontology)</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

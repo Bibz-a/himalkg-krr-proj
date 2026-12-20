@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import term %}
+{% block title %}{{ stem }}{% endblock %}
+{% block content %}
+<p><a href="/queries">← all competency questions</a></p>
+<h1>{{ title }}</h1>
+<p class="sub">{% if error %}Failed{% else %}{{ rows|length }} row(s) in {{ "%.1f"|format(seconds) }} s{% endif %}</p>
+{% if error %}<div class="card err">{{ error }}</div>{% endif %}
+{% if names %}
+<div class="card scroll">
+  <table>
+    <thead><tr>{% for n in names %}<th>{{ n }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in rows %}<tr>{% for c in r %}<td>{{ term(c) }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% endif %}
+<div class="card">
+  <h2>SPARQL</h2>
+  <pre>{{ text }}</pre>
+  <form method="post" action="/sparql"><input type="hidden" name="query" value="{{ text }}">
+    <button class="btn secondary" type="submit">Open in the SPARQL editor</button></form>
+</div>
+{% endblock %}

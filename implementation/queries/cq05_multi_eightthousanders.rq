@@ -1,0 +1,17 @@
+# CQ5  Who summited two or more different eight-thousanders (2015-2024)?
+# Uses: hkg:hasSummited (derived by the SWRL rule) and INFERRED class hkg:EightThousander.
+PREFIX hkg:     <http://himalkg.org/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX country: <http://himalkg.org/resource/country/>
+
+SELECT ?person (COUNT(DISTINCT ?k) AS ?eightThousanders)
+       (GROUP_CONCAT(DISTINCT ?peak; separator=", ") AS ?peaks)
+WHERE {
+  ?p hkg:hasSummited ?k ; hkg:name ?person .
+  ?k a hkg:EightThousander ; rdfs:label ?peak .
+}
+GROUP BY ?p ?person
+HAVING (COUNT(DISTINCT ?k) >= 2)
+ORDER BY DESC(?eightThousanders) ?person

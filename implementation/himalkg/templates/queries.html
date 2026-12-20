@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Competency questions{% endblock %}
+{% block content %}
+<h1>Competency questions</h1>
+<p class="sub">The questions the ontology was designed to answer. Each one is a SPARQL file in <code>queries/</code>.
+  Federated queries fetch live data from Wikidata or DBpedia through the <code>owl:sameAs</code> links, so they take a few seconds.</p>
+<div class="card">
+  <table>
+    <thead><tr><th>Query</th><th>Question</th><th></th></tr></thead>
+    <tbody>{% for q in items %}
+      <tr><td><code>{{ q.stem }}</code></td>
+        <td>{{ q.title }} {% if q.federated %}<span class="tag fed">federated</span>{% endif %}</td>
+        <td><a class="btn" href="/queries/{{ q.stem }}">Run</a></td></tr>
+    {% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

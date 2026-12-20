@@ -1,0 +1,114 @@
+label,wikidata,method,dbpedia
+Afghanistan,Q889,auto: exact label/alias match,Afghanistan
+Algeria,Q262,auto: exact label/alias match,Algeria
+Andorra,Q228,auto: exact label/alias match,Andorra
+Argentina,Q414,auto: exact label/alias match,Argentina
+Australia,Q408,auto: exact label/alias match,Australia
+Austria,Q40,auto: exact label/alias match,Austria
+Azerbaijan,Q227,auto: exact label/alias match,Azerbaijan
+Bahrain,Q398,auto: exact label/alias match,Bahrain
+Bangladesh,Q902,auto: exact label/alias match,Bangladesh
+Belarus,Q184,auto: exact label/alias match,Belarus
+Belgium,Q31,auto: exact label/alias match,Belgium
+Bhutan,Q917,auto: exact label/alias match,Bhutan
+Bolivia,Q750,auto: exact label/alias match,Bolivia
+Bosnia-Herzegovina,Q225,manual,Bosnia_and_Herzegovina
+Botswana,Q963,auto: exact label/alias match,Botswana
+Brazil,Q155,auto: exact label/alias match,Brazil
+Bulgaria,Q219,auto: exact label/alias match,Bulgaria
+Canada,Q16,auto: exact label/alias match,Canada
+Chile,Q298,auto: exact label/alias match,Chile
+China,Q148,manual,China
+Colombia,Q739,auto: exact label/alias match,Colombia
+Costa Rica,Q800,auto: exact label/alias match,Costa_Rica
+Croatia,Q224,auto: exact label/alias match,Croatia
+Cuba,Q241,auto: exact label/alias match,Cuba
+Cyprus,Q229,auto: exact label/alias match,Cyprus
+Czech Republic,Q213,auto: exact label/alias match,Czech_Republic
+Denmark,Q35,manual,Denmark
+Dominica,Q784,auto: exact label/alias match,Dominica
+Dominican Republic,Q786,auto: exact label/alias match,Dominican_Republic
+Ecuador,Q736,auto: exact label/alias match,Ecuador
+Egypt,Q79,auto: exact label/alias match,Egypt
+El Salvador,Q792,auto: exact label/alias match,El_Salvador
+Estonia,Q191,auto: exact label/alias match,Estonia
+Ethiopia,Q115,auto: exact label/alias match,Ethiopia
+Finland,Q33,auto: exact label/alias match,Finland
+France,Q142,auto: exact label/alias match,France
+Georgia,Q230,manual,Georgia_(country)
+Germany,Q183,auto: exact label/alias match,Germany
+Greece,Q41,auto: exact label/alias match,Greece
+Guatemala,Q774,auto: exact label/alias match,Guatemala
+Honduras,Q783,auto: exact label/alias match,Honduras
+Hungary,Q28,auto: exact label/alias match,Hungary
+Iceland,Q189,auto: exact label/alias match,Iceland
+India,Q668,auto: exact label/alias match,India
+Indonesia,Q252,auto: exact label/alias match,Indonesia
+Iran,Q794,auto: exact label/alias match,Iran
+Iraq,Q796,auto: exact label/alias match,Iraq
+Ireland,Q27,manual,Republic_of_Ireland
+Israel,Q801,auto: exact label/alias match,Israel
+Italy,Q38,auto: exact label/alias match,Italy
+Jamaica,Q766,auto: exact label/alias match,Jamaica
+Japan,Q17,auto: exact label/alias match,Japan
+Jordan,Q810,auto: exact label/alias match,Jordan
+Kazakhstan,Q232,auto: exact label/alias match,Kazakhstan
+Kenya,Q114,auto: exact label/alias match,Kenya
+Kosovo,Q1246,manual,Kosovo
+Kuwait,Q817,auto: exact label/alias match,Kuwait
+Kyrgyz Republic,Q813,manual,Kyrgyzstan
+Latvia,Q211,auto: exact label/alias match,Latvia
+Lebanon,Q822,auto: exact label/alias match,Lebanon
+Lithuania,Q37,auto: exact label/alias match,Lithuania
+Luxembourg,Q32,auto: exact label/alias match,Luxembourg
+Macedonia,Q221,manual,North_Macedonia
+Malaysia,Q833,auto: exact label/alias match,Malaysia
+Malta,Q233,auto: exact label/alias match,Malta
+Mauritius,Q1027,auto: exact label/alias match,Mauritius
+Mexico,Q96,auto: exact label/alias match,Mexico
+Moldova,Q217,auto: exact label/alias match,Moldova
+Mongolia,Q711,auto: exact label/alias match,Mongolia
+Montenegro,Q236,auto: exact label/alias match,Montenegro
+Morocco,Q1028,auto: exact label/alias match,Morocco
+Myanmar,Q836,auto: exact label/alias match,Myanmar
+Nepal,Q837,auto: exact label/alias match,Nepal
+Netherlands,Q55,manual,Netherlands
+New Zealand,Q664,auto: exact label/alias match,New_Zealand
+Norway,Q20,auto: exact label/alias match,Norway
+Oman,Q842,auto: exact label/alias match,Oman
+Pakistan,Q843,auto: exact label/alias match,Pakistan
+Palestine,Q219060,manual,Palestine
+Paraguay,Q733,auto: exact label/alias match,Paraguay
+Peru,Q419,auto: exact label/alias match,Peru
+Poland,Q36,manual,Poland
+Portugal,Q45,auto: exact label/alias match,Portugal
+Qatar,Q846,auto: exact label/alias match,Qatar
+Romania,Q218,auto: exact label/alias match,Romania
+Russia,Q159,manual,Russia
+S Africa,Q258,manual,South_Africa
+S Korea,Q884,manual,South_Korea
+Saudi Arabia,Q851,auto: exact label/alias match,Saudi_Arabia
+Serbia,Q403,auto: exact label/alias match,Serbia
+Singapore,Q334,auto: exact label/alias match,Singapore
+Slovakia,Q214,auto: exact label/alias match,Slovakia
+Slovenia,Q215,auto: exact label/alias match,Slovenia
+Spain,Q29,auto: exact label/alias match,Spain
+Sri Lanka,Q854,auto: exact label/alias match,Sri_Lanka
+Sweden,Q34,auto: exact label/alias match,Sweden
+Switzerland,Q39,auto: exact label/alias match,Switzerland
+Syria,Q858,auto: exact label/alias match,Syria
+Taiwan,Q865,manual,Taiwan
+Tajikistan,Q863,auto: exact label/alias match,Tajikistan
+Tanzania,Q924,auto: exact label/alias match,Tanzania
+Thailand,Q869,auto: exact label/alias match,Thailand
+Tunisia,Q948,auto: exact label/alias match,Tunisia
+Turkey,Q43,auto: exact label/alias match,Turkey
+UAE,Q878,manual,United_Arab_Emirates
+UK,Q145,manual,United_Kingdom
+USA,Q30,manual,United_States
+Ukraine,Q212,auto: exact label/alias match,Ukraine
+Uruguay,Q77,auto: exact label/alias match,Uruguay
+Uzbekistan,Q265,auto: exact label/alias match,Uzbekistan
+Venezuela,Q717,auto: exact label/alias match,Venezuela
+Vietnam,Q881,auto: exact label/alias match,Vietnam
+Zambia,Q953,auto: exact label/alias match,Zambia

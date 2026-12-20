@@ -1,0 +1,20 @@
+# CQ3  Who summited without bottled oxygen?
+# Uses: INFERRED class hkg:OxygenlessSummit (SummitMembership and usedOxygen value false).
+PREFIX hkg:     <http://himalkg.org/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX country: <http://himalkg.org/resource/country/>
+
+SELECT ?person ?citizenship (COUNT(?m) AS ?oxygenlessSummits)
+       (GROUP_CONCAT(DISTINCT ?peakYear; separator=", ") AS ?ascents)
+WHERE {
+  ?m a hkg:OxygenlessSummit ; hkg:ofPerson ?p ; hkg:membershipOf ?e .
+  ?p hkg:name ?person .
+  ?e hkg:onPeak/rdfs:label ?peak ; hkg:year ?year .
+  BIND(CONCAT(?peak, " ", STR(?year)) AS ?peakYear)
+  OPTIONAL { SELECT ?p (GROUP_CONCAT(DISTINCT ?cl; separator="/") AS ?citizenship)
+             WHERE { ?p hkg:citizenOf/rdfs:label ?cl } GROUP BY ?p }
+}
+GROUP BY ?p ?person ?citizenship
+ORDER BY DESC(?oxygenlessSummits) ?person

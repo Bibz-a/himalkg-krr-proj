@@ -1,0 +1,1183 @@
+@prefix country: <http://himalkg.org/resource/country/> .
+@prefix dbr: <http://dbpedia.org/resource/> .
+@prefix himal: <http://himalkg.org/resource/himal/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix peak: <http://himalkg.org/resource/peak/> .
+@prefix person: <http://himalkg.org/resource/person/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+country:afghanistan owl:sameAs dbr:Afghanistan,
+        wd:Q889 .
+
+country:algeria owl:sameAs dbr:Algeria,
+        wd:Q262 .
+
+country:andorra owl:sameAs dbr:Andorra,
+        wd:Q228 .
+
+country:argentina owl:sameAs dbr:Argentina,
+        wd:Q414 .
+
+country:australia owl:sameAs dbr:Australia,
+        wd:Q408 .
+
+country:austria owl:sameAs dbr:Austria,
+        wd:Q40 .
+
+country:azerbaijan owl:sameAs dbr:Azerbaijan,
+        wd:Q227 .
+
+country:bahrain owl:sameAs dbr:Bahrain,
+        wd:Q398 .
+
+country:bangladesh owl:sameAs dbr:Bangladesh,
+        wd:Q902 .
+
+country:belarus owl:sameAs dbr:Belarus,
+        wd:Q184 .
+
+country:belgium owl:sameAs dbr:Belgium,
+        wd:Q31 .
+
+country:bhutan owl:sameAs dbr:Bhutan,
+        wd:Q917 .
+
+country:bolivia owl:sameAs dbr:Bolivia,
+        wd:Q750 .
+
+country:bosnia-herzegovina owl:sameAs dbr:Bosnia_and_Herzegovina,
+        wd:Q225 .
+
+country:botswana owl:sameAs dbr:Botswana,
+        wd:Q963 .
+
+country:brazil owl:sameAs dbr:Brazil,
+        wd:Q155 .
+
+country:bulgaria owl:sameAs dbr:Bulgaria,
+        wd:Q219 .
+
+country:canada owl:sameAs dbr:Canada,
+        wd:Q16 .
+
+country:chile owl:sameAs dbr:Chile,
+        wd:Q298 .
+
+country:china owl:sameAs dbr:China,
+        wd:Q148 .
+
+country:colombia owl:sameAs dbr:Colombia,
+        wd:Q739 .
+
+country:costa-rica owl:sameAs dbr:Costa_Rica,
+        wd:Q800 .
+
+country:croatia owl:sameAs dbr:Croatia,
+        wd:Q224 .
+
+country:cuba owl:sameAs dbr:Cuba,
+        wd:Q241 .
+
+country:cyprus owl:sameAs dbr:Cyprus,
+        wd:Q229 .
+
+country:czech-republic owl:sameAs dbr:Czech_Republic,
+        wd:Q213 .
+
+country:denmark owl:sameAs dbr:Denmark,
+        wd:Q35 .
+
+country:dominica owl:sameAs dbr:Dominica,
+        wd:Q784 .
+
+country:dominican-republic owl:sameAs dbr:Dominican_Republic,
+        wd:Q786 .
+
+country:ecuador owl:sameAs dbr:Ecuador,
+        wd:Q736 .
+
+country:egypt owl:sameAs dbr:Egypt,
+        wd:Q79 .
+
+country:el-salvador owl:sameAs dbr:El_Salvador,
+        wd:Q792 .
+
+country:estonia owl:sameAs dbr:Estonia,
+        wd:Q191 .
+
+country:ethiopia owl:sameAs dbr:Ethiopia,
+        wd:Q115 .
+
+country:finland owl:sameAs dbr:Finland,
+        wd:Q33 .
+
+country:france owl:sameAs dbr:France,
+        wd:Q142 .
+
+country:georgia owl:sameAs dbr:Georgia_\(country\),
+        wd:Q230 .
+
+country:germany owl:sameAs dbr:Germany,
+        wd:Q183 .
+
+country:greece owl:sameAs dbr:Greece,
+        wd:Q41 .
+
+country:guatemala owl:sameAs dbr:Guatemala,
+        wd:Q774 .
+
+country:honduras owl:sameAs dbr:Honduras,
+        wd:Q783 .
+
+country:hungary owl:sameAs dbr:Hungary,
+        wd:Q28 .
+
+country:iceland owl:sameAs dbr:Iceland,
+        wd:Q189 .
+
+country:india owl:sameAs dbr:India,
+        wd:Q668 .
+
+country:indonesia owl:sameAs dbr:Indonesia,
+        wd:Q252 .
+
+country:iran owl:sameAs dbr:Iran,
+        wd:Q794 .
+
+country:iraq owl:sameAs dbr:Iraq,
+        wd:Q796 .
+
+country:ireland owl:sameAs dbr:Republic_of_Ireland,
+        wd:Q27 .
+
+country:israel owl:sameAs dbr:Israel,
+        wd:Q801 .
+
+country:italy owl:sameAs dbr:Italy,
+        wd:Q38 .
+
+country:jamaica owl:sameAs dbr:Jamaica,
+        wd:Q766 .
+
+country:japan owl:sameAs dbr:Japan,
+        wd:Q17 .
+
+country:jordan owl:sameAs dbr:Jordan,
+        wd:Q810 .
+
+country:kazakhstan owl:sameAs dbr:Kazakhstan,
+        wd:Q232 .
+
+country:kenya owl:sameAs dbr:Kenya,
+        wd:Q114 .
+
+country:kosovo owl:sameAs dbr:Kosovo,
+        wd:Q1246 .
+
+country:kuwait owl:sameAs dbr:Kuwait,
+        wd:Q817 .
+
+country:kyrgyz-republic owl:sameAs dbr:Kyrgyzstan,
+        wd:Q813 .
+
+country:latvia owl:sameAs dbr:Latvia,
+        wd:Q211 .
+
+country:lebanon owl:sameAs dbr:Lebanon,
+        wd:Q822 .
+
+country:lithuania owl:sameAs dbr:Lithuania,
+        wd:Q37 .
+
+country:luxembourg owl:sameAs dbr:Luxembourg,
+        wd:Q32 .
+
+country:macedonia owl:sameAs dbr:North_Macedonia,
+        wd:Q221 .
+
+country:malaysia owl:sameAs dbr:Malaysia,
+        wd:Q833 .
+
+country:malta owl:sameAs dbr:Malta,
+        wd:Q233 .
+
+country:mauritius owl:sameAs dbr:Mauritius,
+        wd:Q1027 .
+
+country:mexico owl:sameAs dbr:Mexico,
+        wd:Q96 .
+
+country:moldova owl:sameAs dbr:Moldova,
+        wd:Q217 .
+
+country:mongolia owl:sameAs dbr:Mongolia,
+        wd:Q711 .
+
+country:montenegro owl:sameAs dbr:Montenegro,
+        wd:Q236 .
+
+country:morocco owl:sameAs dbr:Morocco,
+        wd:Q1028 .
+
+country:myanmar owl:sameAs dbr:Myanmar,
+        wd:Q836 .
+
+country:nepal owl:sameAs dbr:Nepal,
+        wd:Q837 .
+
+country:netherlands owl:sameAs dbr:Netherlands,
+        wd:Q55 .
+
+country:new-zealand owl:sameAs dbr:New_Zealand,
+        wd:Q664 .
+
+country:norway owl:sameAs dbr:Norway,
+        wd:Q20 .
+
+country:oman owl:sameAs dbr:Oman,
+        wd:Q842 .
+
+country:pakistan owl:sameAs dbr:Pakistan,
+        wd:Q843 .
+
+country:palestine owl:sameAs dbr:Palestine,
+        wd:Q219060 .
+
+country:paraguay owl:sameAs dbr:Paraguay,
+        wd:Q733 .
+
+country:peru owl:sameAs dbr:Peru,
+        wd:Q419 .
+
+country:poland owl:sameAs dbr:Poland,
+        wd:Q36 .
+
+country:portugal owl:sameAs dbr:Portugal,
+        wd:Q45 .
+
+country:qatar owl:sameAs dbr:Qatar,
+        wd:Q846 .
+
+country:romania owl:sameAs dbr:Romania,
+        wd:Q218 .
+
+country:russia owl:sameAs dbr:Russia,
+        wd:Q159 .
+
+country:s-africa owl:sameAs dbr:South_Africa,
+        wd:Q258 .
+
+country:s-korea owl:sameAs dbr:South_Korea,
+        wd:Q884 .
+
+country:saudi-arabia owl:sameAs dbr:Saudi_Arabia,
+        wd:Q851 .
+
+country:serbia owl:sameAs dbr:Serbia,
+        wd:Q403 .
+
+country:singapore owl:sameAs dbr:Singapore,
+        wd:Q334 .
+
+country:slovakia owl:sameAs dbr:Slovakia,
+        wd:Q214 .
+
+country:slovenia owl:sameAs dbr:Slovenia,
+        wd:Q215 .
+
+country:spain owl:sameAs dbr:Spain,
+        wd:Q29 .
+
+country:sri-lanka owl:sameAs dbr:Sri_Lanka,
+        wd:Q854 .
+
+country:sweden owl:sameAs dbr:Sweden,
+        wd:Q34 .
+
+country:switzerland owl:sameAs dbr:Switzerland,
+        wd:Q39 .
+
+country:syria owl:sameAs dbr:Syria,
+        wd:Q858 .
+
+country:taiwan owl:sameAs dbr:Taiwan,
+        wd:Q865 .
+
+country:tajikistan owl:sameAs dbr:Tajikistan,
+        wd:Q863 .
+
+country:tanzania owl:sameAs dbr:Tanzania,
+        wd:Q924 .
+
+country:thailand owl:sameAs dbr:Thailand,
+        wd:Q869 .
+
+country:tunisia owl:sameAs dbr:Tunisia,
+        wd:Q948 .
+
+country:turkey owl:sameAs dbr:Turkey,
+        wd:Q43 .
+
+country:uae owl:sameAs dbr:United_Arab_Emirates,
+        wd:Q878 .
+
+country:uk owl:sameAs dbr:United_Kingdom,
+        wd:Q145 .
+
+country:ukraine owl:sameAs dbr:Ukraine,
+        wd:Q212 .
+
+country:uruguay owl:sameAs dbr:Uruguay,
+        wd:Q77 .
+
+country:usa owl:sameAs dbr:United_States,
+        wd:Q30 .
+
+country:uzbekistan owl:sameAs dbr:Uzbekistan,
+        wd:Q265 .
+
+country:venezuela owl:sameAs dbr:Venezuela,
+        wd:Q717 .
+
+country:vietnam owl:sameAs dbr:Vietnam,
+        wd:Q881 .
+
+country:zambia owl:sameAs dbr:Zambia,
+        wd:Q953 .
+
+himal:annapurna skos:closeMatch wd:Q159621 .
+
+himal:damodar skos:closeMatch wd:Q4154426 .
+
+himal:dhaulagiri skos:closeMatch wd:Q1207615 .
+
+himal:ganesh-shringi skos:closeMatch wd:Q3095116 .
+
+himal:jugal skos:closeMatch wd:Q19287198 .
+
+himal:kanjiroba skos:closeMatch wd:Q16968920 .
+
+himal:khumbu skos:broadMatch wd:Q924257 .
+
+himal:langtang skos:closeMatch wd:Q19288849 .
+
+himal:makalu skos:broadMatch wd:Q924257 .
+
+himal:manaslu-mansiri skos:closeMatch wd:Q1763730 .
+
+himal:mukut-mustang skos:closeMatch wd:Q31652197 .
+
+himal:nalakankar-chandi-changla skos:closeMatch wd:Q6960782 .
+
+himal:peri skos:closeMatch wd:Q135288654 .
+
+himal:rolwaling skos:closeMatch wd:Q7361436 .
+
+peak:AMAD owl:sameAs dbr:Ama_Dablam,
+        wd:Q451697 .
+
+peak:AMOT owl:sameAs wd:Q135286570 .
+
+peak:ANN1 owl:sameAs dbr:Annapurna,
+        wd:Q16466024 .
+
+peak:ANN2 owl:sameAs dbr:Annapurna_II,
+        wd:Q449534 .
+
+peak:ANN3 owl:sameAs dbr:Annapurna_III,
+        wd:Q564576 .
+
+peak:ANN4 owl:sameAs dbr:Annapurna_IV,
+        wd:Q20757620 .
+
+peak:ANNE owl:sameAs dbr:Annapurna_I_East,
+        wd:Q21274951 .
+
+peak:ANNM owl:sameAs dbr:Annapurna_I_Middle_Peak,
+        wd:Q21225516 .
+
+peak:ANNS owl:sameAs dbr:Annapurna_South,
+        wd:Q20190791 .
+
+peak:BARU owl:sameAs dbr:Baruntse,
+        wd:Q379143 .
+
+peak:BOBA owl:sameAs dbr:Bobaye,
+        wd:Q20757614 .
+
+peak:CBAM owl:sameAs wd:Q29613930 .
+
+peak:CHAM owl:sameAs dbr:Chamlang,
+        wd:Q1060898 .
+
+peak:CHAN owl:sameAs dbr:Changla,
+        wd:Q19457611 .
+
+peak:CHEK owl:sameAs wd:Q20190811 .
+
+peak:CHMR owl:sameAs dbr:Chamar_\(mountain\),
+        wd:Q5069463 .
+
+peak:CHNG owl:sameAs dbr:Changdi,
+        wd:Q135930803 .
+
+peak:CHOB owl:sameAs dbr:Tsoboje,
+        wd:Q29015389 .
+
+peak:CHOL owl:sameAs dbr:Cholatse,
+        wd:Q389456 .
+
+peak:CHOP owl:sameAs dbr:Cho_Polu,
+        wd:Q448932 .
+
+peak:CHOY owl:sameAs dbr:Cho_Oyu,
+        wd:Q170089 .
+
+peak:CHRI owl:sameAs wd:Q20757616 .
+
+peak:CHUG owl:sameAs wd:Q20757617 .
+
+peak:CHUL owl:sameAs dbr:Chulu_East,
+        wd:Q134513933 .
+
+peak:CHUM owl:sameAs dbr:Chumbu_\(mountain\),
+        wd:Q20757638 .
+
+peak:CTSE owl:sameAs dbr:Changtse,
+        wd:Q595929 .
+
+peak:DHA1 owl:sameAs dbr:Dhaulagiri,
+        wd:Q165440 .
+
+peak:DHA2 owl:sameAs dbr:Dhaulagiri_II,
+        wd:Q1207614 .
+
+peak:DHA4 owl:sameAs wd:Q31653016 .
+
+peak:DHA5 owl:sameAs wd:Q31653032 .
+
+peak:DORJ owl:sameAs dbr:Dorje_Lhakpa,
+        wd:Q3695890 .
+
+peak:DRAN owl:sameAs dbr:Drangnag_Ri,
+        wd:Q20757618 .
+
+peak:DROM owl:sameAs dbr:Drohmo,
+        wd:Q20190829 .
+
+peak:EVER owl:sameAs dbr:Mount_Everest,
+        wd:Q513 .
+
+peak:FANG owl:sameAs dbr:Varaha_Shikhar,
+        wd:Q31652613 .
+
+peak:GAN2 owl:sameAs <http://dbpedia.org/resource/Ganesh_NW_(Ganesh_II/III)>,
+        wd:Q5520839 .
+
+peak:GAN3 owl:sameAs dbr:Salasungo,
+        wd:Q7403706 .
+
+peak:GAN4 owl:sameAs dbr:Pabil,
+        wd:Q19298140 .
+
+peak:GANC owl:sameAs dbr:Ganchenpo,
+        wd:Q19283615 .
+
+peak:GANG owl:sameAs dbr:Gangapurna,
+        wd:Q1133863 .
+
+peak:GANW owl:sameAs dbr:Asapurna,
+        wd:Q79412128 .
+
+peak:GAUR owl:sameAs dbr:Gaurishankar,
+        wd:Q1496289 .
+
+peak:GHEN owl:sameAs dbr:Ghenge_Liru,
+        wd:Q49752445 .
+
+peak:GIMM owl:sameAs dbr:Gimmigela_Chuli,
+        wd:Q9268113 .
+
+peak:GLAC owl:sameAs wd:Q31652628 .
+
+peak:GURJ owl:sameAs dbr:Gurja_Himal,
+        wd:Q20757619 .
+
+peak:GURK owl:sameAs dbr:Gurkarpo_Ri,
+        wd:Q20999893 .
+
+peak:GYAC owl:sameAs dbr:Gyachung_Kang,
+        wd:Q582128 .
+
+peak:HIML owl:sameAs wd:Q19946260 .
+
+peak:HIUP owl:sameAs dbr:Hiunchuli,
+        wd:Q3138689 .
+
+peak:IMJA owl:sameAs dbr:Island_Peak,
+        wd:Q619781 .
+
+peak:JANU owl:sameAs dbr:Kumbhakarna_Mountain,
+        wd:Q1237414 .
+
+peak:JETH owl:sameAs dbr:Jethi_Bahurani,
+        wd:Q19459183 .
+
+peak:JOBO owl:sameAs dbr:Jobo_Rinjang,
+        wd:Q20757611 .
+
+peak:KANB owl:sameAs dbr:Kangbachen,
+        wd:Q1723728 .
+
+peak:KANC owl:sameAs wd:Q1723729 .
+
+peak:KANG owl:sameAs dbr:Kangchenjunga,
+        wd:Q82019 .
+
+peak:KANS owl:sameAs dbr:Kangchenjunga_South,
+        wd:Q1723730 .
+
+peak:KARY owl:sameAs dbr:Karyolung,
+        wd:Q20757624 .
+
+peak:KCHN owl:sameAs dbr:Abi_\(Cholo\),
+        wd:Q130266608 .
+
+peak:KGRI owl:sameAs dbr:Khangri_Shar,
+        wd:Q20757625 .
+
+peak:KGUR owl:sameAs dbr:Kang_Guru,
+        wd:Q1718389 .
+
+peak:KHAT owl:sameAs wd:Q20757626 .
+
+peak:KHON owl:sameAs dbr:Kongma_Tse,
+        wd:Q20190945 .
+
+peak:KIMS owl:sameAs dbr:Tsangbu_Ri,
+        wd:Q19287915 .
+
+peak:KIRA owl:sameAs dbr:Kirat_Chuli,
+        wd:Q4221152 .
+
+peak:KOTA owl:sameAs wd:Q21561056 .
+
+peak:KTEG owl:sameAs dbr:Kangtega,
+        wd:Q527197 .
+
+peak:KUSU owl:sameAs dbr:Kusum_Kanguru,
+        wd:Q6448208 .
+
+peak:KWAN owl:sameAs dbr:Kongde_Ri,
+        wd:Q6429186 .
+
+peak:KYAS owl:sameAs dbr:Kyashar,
+        wd:Q11873899 .
+
+peak:KYAZ owl:sameAs wd:Q20190980 .
+
+peak:LANG owl:sameAs dbr:Langtang_Lirung,
+        wd:Q1551402 .
+
+peak:LANR owl:sameAs dbr:Langtang_Ri,
+        wd:Q11752821 .
+
+peak:LHOM owl:sameAs dbr:Lhotse_Middle,
+        wd:Q21838044 .
+
+peak:LHOT owl:sameAs dbr:Lhotse,
+        wd:Q168702 .
+
+peak:LING owl:sameAs dbr:Lingtren,
+        wd:Q1826566 .
+
+peak:LOBE owl:sameAs wd:Q11876134 .
+
+peak:LOBW owl:sameAs wd:Q5409093 .
+
+peak:LSHR owl:sameAs dbr:Lhotse_Shar,
+        wd:Q11237699 .
+
+peak:LSIS owl:sameAs dbr:Langshisa_Ri,
+        wd:Q19288846 .
+
+peak:LUGU owl:sameAs dbr:Lugula_Himal,
+        wd:Q20191022 .
+
+peak:LUNR owl:sameAs dbr:Lunag_Ri,
+        wd:Q20757628 .
+
+peak:MAK2 owl:sameAs wd:Q20754005 .
+
+peak:MAKA owl:sameAs dbr:Makalu,
+        wd:Q169986 .
+
+peak:MALA owl:sameAs dbr:Malangphutang,
+        wd:Q20757629 .
+
+peak:MANA owl:sameAs dbr:Manaslu,
+        wd:Q170070 .
+
+peak:MARD owl:sameAs dbr:Mardi_Himal,
+        wd:Q18088708 .
+
+peak:MERA owl:sameAs dbr:Mera_Peak,
+        wd:Q1441337 .
+
+peak:NAG2 owl:sameAs wd:Q56293740 .
+
+peak:NAUL owl:sameAs wd:Q20757631 .
+
+peak:NAYA owl:sameAs dbr:Naya_Kanga,
+        wd:Q19297118 .
+
+peak:NEMJ owl:sameAs dbr:Nemjung,
+        wd:Q6991183 .
+
+peak:NEPA owl:sameAs dbr:Nepal_Peak_\(Himalayas\),
+        wd:Q26884119 .
+
+peak:NGO3 owl:sameAs dbr:Hillary_Peak,
+        wd:Q15224052 .
+
+peak:NGOJ owl:sameAs dbr:Tenzing_Peak,
+        wd:Q16901410 .
+
+peak:NILN owl:sameAs wd:Q20757633 .
+
+peak:NILS owl:sameAs wd:Q20757635 .
+
+peak:NREK owl:sameAs dbr:Nirekha,
+        wd:Q8523483 .
+
+peak:NUMB owl:sameAs dbr:Numbur,
+        wd:Q14227691 .
+
+peak:NUPT owl:sameAs dbr:Nuptse,
+        wd:Q1139538 .
+
+peak:PALD owl:sameAs wd:Q31652166 .
+
+peak:PANB owl:sameAs dbr:Panbari,
+        wd:Q20757637 .
+
+peak:PANG owl:sameAs wd:Q20757639 .
+
+peak:PANT owl:sameAs wd:Q137971685 .
+
+peak:PARC owl:sameAs dbr:Parchamo,
+        wd:Q20191139 .
+
+peak:PASA owl:sameAs dbr:Nangpai_Gosum,
+        wd:Q4312814 .
+
+peak:PEMK owl:sameAs wd:Q21000079 .
+
+peak:PHAR owl:sameAs dbr:Phari_Lapcha,
+        wd:Q20191165 .
+
+peak:PHNG owl:sameAs wd:Q131288401 .
+
+peak:PHUR owl:sameAs dbr:Phurbi_Chyachu,
+        wd:Q56305304 .
+
+peak:PISA owl:sameAs dbr:Pisang_Peak,
+        wd:Q18388748 .
+
+peak:PK29 owl:sameAs dbr:Ngadi_Chuli,
+        wd:Q1754634 .
+
+peak:PK41 owl:sameAs dbr:Peak_41,
+        wd:Q11887046 .
+
+peak:PLNG owl:sameAs wd:Q20757709 .
+
+peak:POKA owl:sameAs dbr:Pokalde,
+        wd:Q968606 .
+
+peak:PUMO owl:sameAs dbr:Pumori,
+        wd:Q1137644 .
+
+peak:PUTH owl:sameAs dbr:Putha_Hiunchuli,
+        wd:Q1377280 .
+
+peak:PYRM owl:sameAs dbr:Pathibara,
+        wd:Q20191148 .
+
+peak:RAMD owl:sameAs wd:Q20191203 .
+
+peak:RATC owl:sameAs dbr:Ratna_Chuli,
+        wd:Q20191208 .
+
+peak:RATH owl:sameAs wd:Q25378206 .
+
+peak:ROCN owl:sameAs wd:Q141493542 .
+
+peak:SAIP owl:sameAs dbr:Saipal,
+        wd:Q7402481 .
+
+peak:SHA2 owl:sameAs wd:Q20748056 .
+
+peak:SHAR owl:sameAs wd:Q1526943 .
+
+peak:SING owl:sameAs dbr:Singu_Chuli,
+        wd:Q6620670 .
+
+peak:SISN owl:sameAs wd:Q20191582 .
+
+peak:SITA owl:sameAs wd:Q20757642 .
+
+peak:TASH owl:sameAs wd:Q18456156 .
+
+peak:TAWO owl:sameAs dbr:Taboche,
+        wd:Q2386627 .
+
+peak:TENR owl:sameAs dbr:Tengi_Ragi_Tau,
+        wd:Q20757645 .
+
+peak:THAM owl:sameAs dbr:Thamserku,
+        wd:Q1410514 .
+
+peak:THAR owl:sameAs dbr:Tharpu_Chuli,
+        wd:Q3695902 .
+
+peak:TILI owl:sameAs dbr:Tilicho_Peak,
+        wd:Q2143811 .
+
+peak:TKPO owl:sameAs wd:Q20164740 .
+
+peak:TKRG owl:sameAs dbr:Takargo_\(Nepal\),
+        wd:Q20757649 .
+
+peak:TLNG owl:sameAs wd:Q13423903 .
+
+peak:TUKU owl:sameAs dbr:Tukuche_Peak,
+        wd:Q31652811 .
+
+peak:YAKA owl:sameAs dbr:Yakawa_Kang,
+        wd:Q4536616 .
+
+peak:YALU owl:sameAs dbr:Yalung_Kang,
+        wd:Q1723731 .
+
+peak:YANS owl:sameAs dbr:Yansa_Tsenji,
+        wd:Q29638882 .
+
+person:abele-blanc-1954 owl:sameAs dbr:Abele_Blanc,
+        wd:Q318555 .
+
+person:adam-radoslaw-bielecki-1983 owl:sameAs dbr:Adam_Bielecki,
+        wd:Q9139333 .
+
+person:alan-duane-arnette-1956 owl:sameAs wd:Q141529601 .
+
+person:alasdair-scot-mckenzie-2004 owl:sameAs dbr:Alasdair_McKenzie,
+        wd:Q130476938 .
+
+person:alexandru-costin-gavan-1982 owl:sameAs dbr:Alexandru_Găvan,
+        wd:Q4721153 .
+
+person:alix-christin-dorothee-von-melle-1971 owl:sameAs dbr:Alix_von_Melle,
+        wd:Q15447009 .
+
+person:amy-rickman-mcculloch-1986 owl:sameAs wd:Q55987302 .
+
+person:anja-karen-blacha-1990 owl:sameAs dbr:Anja_Blacha,
+        wd:Q71332499 .
+
+person:anna-gutu-1990 owl:sameAs dbr:Anna_Gutu,
+        wd:Q123059220 .
+
+person:anshu-jamsenpa-1979 owl:sameAs dbr:Anshu_Jamsenpa,
+        wd:Q30070393 .
+
+person:aparna-kumar-1974 owl:sameAs dbr:Aparna_Kumar,
+        wd:Q28839768 .
+
+person:ara-khatchadourian-1964 owl:sameAs wd:Q56627911 .
+
+person:archil-badriashvili-1990 owl:sameAs wd:Q128925567 .
+
+person:arjun-vajpai-1993 owl:sameAs dbr:Arjun_Vajpai,
+        wd:Q4791591 .
+
+person:arnold-coster-1976 owl:sameAs dbr:Arnold_Coster,
+        wd:Q2130248 .
+
+person:ashish-sharad-mane-1990 owl:sameAs dbr:Ashish_Mane,
+        wd:Q43900856 .
+
+person:atanas-georgiev-skatov-1978 owl:sameAs dbr:Atanas_Skatov,
+        wd:Q28766482 .
+
+person:bhawna-dehariya-1991 owl:sameAs dbr:Bhawna_Dehariya,
+        wd:Q89704943 .
+
+person:bouchra-baibanou-1969 owl:sameAs dbr:Bouchra_Baibanou,
+        wd:Q59277163 .
+
+person:boyan-petrov-petrov-1973 owl:sameAs dbr:Boyan_Petrov,
+        wd:Q18636543 .
+
+person:carlalberto-cimenti-1975 owl:sameAs dbr:Cala_Cimenti,
+        wd:Q105405646 .
+
+person:carlos-soria-fontan-1939 owl:sameAs dbr:Carlos_Soria_Fontán,
+        wd:Q2939474 .
+
+person:caroline-fink-1977 owl:sameAs wd:Q15431485 .
+
+person:charlotte-conant-fox-1957 owl:sameAs dbr:Charlotte_Fox_\(mountaineer\),
+        wd:Q55607123 .
+
+person:chhang-dawa-sherpa-1982 owl:sameAs dbr:Chhang_Dawa_Sherpa,
+        wd:Q17417895 .
+
+person:christine-patricia-jensen-burke-1968 owl:sameAs dbr:Christine_Jensen_Burke,
+        wd:Q5111066 .
+
+person:colin-timothy-o-brady-1985 owl:sameAs <http://dbpedia.org/resource/Colin_O'Brady>,
+        wd:Q24006289 .
+
+person:conrad-daniel-anker-1962 owl:sameAs dbr:Conrad_Anker,
+        wd:Q735984 .
+
+person:daniel-lee-mazur-1960 owl:sameAs dbr:Daniel_Mazur,
+        wd:Q5218081 .
+
+person:david-finlay-breashears-1955 owl:sameAs dbr:David_Breashears,
+        wd:Q376836 .
+
+person:david-klein-1975 owl:sameAs wd:Q31094207 .
+
+person:david-liano-gonzalez-1979 owl:sameAs dbr:David_Liaño_Gonzalez,
+        wd:Q16218619 .
+
+person:dawa-steven-sherpa-1984 owl:sameAs dbr:Dawa_Steven_Sherpa,
+        wd:Q5242261 .
+
+person:deeya-suzannah-bajaj-1994 owl:sameAs dbr:Deeya_Suzannah_Bajaj,
+        wd:Q70276577 .
+
+person:dipankar-ghosh-1965 owl:sameAs dbr:Dipankar_Ghosh_\(mountaineer\),
+        wd:Q25587354 .
+
+person:elisabeth-marie-bernadette-revol-1979 owl:sameAs dbr:Élisabeth_Revol,
+        wd:Q24937939 .
+
+person:elmira-aslanova-1982 owl:sameAs wd:Q134382281 .
+
+person:emil-balazs-neszmelyi-1975 owl:sameAs wd:Q56389607 .
+
+person:felix-alexander-berg-1980 owl:sameAs wd:Q1403339 .
+
+person:flutura-ibrahimi-1983 owl:sameAs dbr:Uta_Ibrahimi,
+        wd:Q41711291 .
+
+person:garrett-christian-madison-1978 owl:sameAs dbr:Garrett_Madison,
+        wd:Q5523921 .
+
+person:gavan-john-paul-hennigan-1981 owl:sameAs dbr:Gavan_Hennigan,
+        wd:Q28606379 .
+
+person:gina-marie-rzucidlo-1978 owl:sameAs dbr:Gina_Marie_Rzucidlo,
+        wd:Q123054397 .
+
+person:gospodin-ivanov-dinev-1958 owl:sameAs wd:Q117161977 .
+
+person:hari-bahadur-budha-magar-1979 owl:sameAs dbr:Hari_Budha_Magar,
+        wd:Q101603459 .
+
+person:henry-barclay-todd-1945 owl:sameAs dbr:Henry_Todd_\(mountaineer\),
+        wd:Q137162242 .
+
+person:horia-dan-colibasanu-1977 owl:sameAs dbr:Horia_Colibășanu,
+        wd:Q4686616 .
+
+person:israfil-ashurly-1969 owl:sameAs dbr:Israfil_Ashurly,
+        wd:Q4073584 .
+
+person:ivan-yuriev-tomov-1984 owl:sameAs wd:Q117317994 .
+
+person:jan-travnicek-1976 owl:sameAs wd:Q12023182 .
+
+person:jayanthi-kuru-utumpala-1979 owl:sameAs dbr:Jayanthi_Kuru-Utumpala,
+        wd:Q24572415 .
+
+person:jess-fenton-roskelley-1982 owl:sameAs dbr:Jess_Roskelley,
+        wd:Q15951911 .
+
+person:john-snorri-sigurjonsson-1973 owl:sameAs dbr:John_Snorri_Sigurjónsson,
+        wd:Q61081255 .
+
+person:jonathan-james-kedrowski-1979 owl:sameAs dbr:Jon_Kedrowski,
+        wd:Q6271030 .
+
+person:josef-simunek-1964 owl:sameAs wd:Q12026856 .
+
+person:jost-kobusch-1992 owl:sameAs dbr:Jost_Kobusch,
+        wd:Q55453740 .
+
+person:juan-pablo-mohr-prieto-1987 owl:sameAs dbr:Juan_Pablo_Mohr_Prieto,
+        wd:Q105376788 .
+
+person:juris-alberts-ulmanis-1959 owl:sameAs wd:Q64152317 .
+
+person:jyoti-ratre-1969 owl:sameAs dbr:Jyoti_Ratre,
+        wd:Q136650098 .
+
+person:kalpana-dash-1966 owl:sameAs dbr:Kalpana_Dash,
+        wd:Q6354363 .
+
+person:katrin-merisalu-1968 owl:sameAs wd:Q29420107 .
+
+person:kazuya-hiraide-1979 owl:sameAs dbr:Kazuya_Hiraide,
+        wd:Q6381760 .
+
+person:ken-noguchi-1973 owl:sameAs dbr:Ken_Noguchi,
+        wd:Q6388240 .
+
+person:kenro-nakajima-1984 owl:sameAs dbr:Kenro_Nakajima,
+        wd:Q24870158 .
+
+person:kenton-edward-cool-1973 owl:sameAs dbr:Kenton_Cool,
+        wd:Q6392074 .
+
+person:kilian-jornet-burgada-1987 owl:sameAs dbr:Kílian_Jornet,
+        wd:Q1381198 .
+
+person:klara-kolouchova-1978 owl:sameAs dbr:Klára_Kolouchová,
+        wd:Q6421592 .
+
+person:krisli-melesk-1986 owl:sameAs wd:Q113248568 .
+
+person:kunnar-karu-1981 owl:sameAs wd:Q29420030 .
+
+person:kuntal-ajit-joisher-1980 owl:sameAs dbr:Kuntal_Joisher,
+        wd:Q25326679 .
+
+person:libor-uher-1971 owl:sameAs wd:Q12033385 .
+
+person:liliya-ianovskaia-1959 owl:sameAs dbr:Liliya_Ianovskaia,
+        wd:Q138713322 .
+
+person:luis-andreas-stitzinger-1968 owl:sameAs dbr:Luis_Stitzinger,
+        wd:Q1876531 .
+
+person:luka-strazar-1988 owl:sameAs wd:Q66085881 .
+
+person:lydia-margaret-bakewell-bradey-1961 owl:sameAs dbr:Lydia_Bradey,
+        wd:Q16210013 .
+
+person:marcin-piotr-kaczkan-1974 owl:sameAs wd:Q14459191 .
+
+person:marco-confortola-1971 owl:sameAs wd:Q3846022 .
+
+person:marek-novotny-1977 owl:sameAs wd:Q112551964 .
+
+person:maria-hanna-blomgren-granberg-1986 owl:sameAs wd:Q55713645 .
+
+person:maria-vladimirovna-gordon-1974 owl:sameAs dbr:Masha_Gordon,
+        wd:Q26260894 .
+
+person:marie-pier-desharnais-1985 owl:sameAs wd:Q141565918 .
+
+person:marie-saame-1989 owl:sameAs wd:Q29420110 .
+
+person:marin-minamiya-1996 owl:sameAs wd:Q26044560 .
+
+person:marion-chaygneaud-dupuy-1980 owl:sameAs wd:Q105822139 .
+
+person:mark-moseley-synnott-1969 owl:sameAs dbr:Mark_Synnott,
+        wd:Q63229257 .
+
+person:matej-bernat-1995 owl:sameAs wd:Q118332882 .
+
+person:melissa-sue-arnot-1983 owl:sameAs dbr:Melissa_Arnot,
+        wd:Q16150742 .
+
+person:michael-aaron-hamill-1977 owl:sameAs wd:Q16216581 .
+
+person:min-bahadur-sherchan-1931 owl:sameAs dbr:Min_Bahadur_Sherchan,
+        wd:Q17379609 .
+
+person:mingma-dorchi-sherpa-1987 owl:sameAs dbr:Mingma_Dorchi_Sherpa,
+        wd:Q107399527 .
+
+person:mingma-gyabu-sherpa-1989 owl:sameAs dbr:Mingma_Gyabu_Sherpa,
+        wd:Q91683731 .
+
+person:mingma-gyalje-sherpa-1986 owl:sameAs dbr:Mingma_Gyalje_Sherpa,
+        wd:Q106839160 .
+
+person:mirza-ali-baig-1983 owl:sameAs dbr:Mirza_Ali_Baig,
+        wd:Q23007506 .
+
+person:mollie-jane-hughes-1990 owl:sameAs dbr:Mollie_Hughes,
+        wd:Q83248436 .
+
+person:mostafa-mahmoud-salameh-1970 owl:sameAs dbr:Mostafa_Salameh,
+        wd:Q18341967 .
+
+person:mrika-nikci-2001 owl:sameAs dbr:Mrika_Nikçi,
+        wd:Q66493903 .
+
+person:muhammad-ali-sadpara-1976 owl:sameAs dbr:Ali_Sadpara,
+        wd:Q24575984 .
+
+person:nadav-ben-yehuda-1988 owl:sameAs dbr:Nadav_Ben_Yehuda,
+        wd:Q18120762 .
+
+person:nadezhda-oleneva-1985 owl:sameAs dbr:Nadezhda_Oleneva,
+        wd:Q123077914 .
+
+person:nadhira-ahmed-abdullah-al-harthy-1977 owl:sameAs dbr:Nadhira_Al_Harthy,
+        wd:Q110748516 .
+
+person:naoki-ishikawa-1977 owl:sameAs dbr:Naoki_Ishikawa_\(photographer\),
+        wd:Q3335831 .
+
+person:naoko-watanabe-1981 owl:sameAs wd:Q105258921 .
+
+person:neeraj-choudhary-1984 owl:sameAs dbr:Neeraj_Choudhary,
+        wd:Q130946819 .
+
+person:nelly-attar-1990 owl:sameAs dbr:Nelly_Attar,
+        wd:Q116875337 .
+
+person:nives-meroi-1961 owl:sameAs dbr:Nives_Meroi,
+        wd:Q445575 .
+
+person:nobukazu-kuriki-1982 owl:sameAs dbr:Nobukazu_Kuriki,
+        wd:Q9296541 .
+
+person:orianne-catherine-aymard-1978 owl:sameAs dbr:Orianne_Aymard,
+        wd:Q123457619 .
+
+person:ott-tinn-1988 owl:sameAs wd:Q125803073 .
+
+person:parvaneh-kazemi-1970 owl:sameAs wd:Q25252237 .
+
+person:pasang-lhamu-sherpa-akita-1984 owl:sameAs dbr:Pasang_Lhamu_Sherpa_Akita,
+        wd:Q27975671 .
+
+person:pavel-bem-1963 owl:sameAs dbr:Pavel_Bém,
+        wd:Q712430 .
+
+person:pemba-dorje-sherpa-1977 owl:sameAs dbr:Pemba_Dorje_Sherpa,
+        wd:Q19891370 .
+
+person:peter-george-athans-1957 owl:sameAs dbr:Peter_Athans,
+        wd:Q1524287 .
+
+person:peter-hamor-1964 owl:sameAs wd:Q3493768 .
+
+person:petr-masek-1970 owl:sameAs wd:Q12044966 .
+
+person:phurba-tashi-sherpa-1971 owl:sameAs dbr:Phurba_Tashi,
+        wd:Q2089176 .
+
+person:pur-bahadur-gurung-1988 owl:sameAs dbr:Pur_Bahadur_Gurung,
+        wd:Q140788051 .
+
+person:ralf-dujmovits-1961 owl:sameAs dbr:Ralf_Dujmovits,
+        wd:Q73970 .
+
+person:rasmus-kullerich-kragh-1989 owl:sameAs wd:Q65229624 .
+
+person:ratnesh-pandey-1985 owl:sameAs dbr:Ratnesh_Pandey,
+        wd:Q57313855 .
+
+person:renan-evrim-ozturk-1980 owl:sameAs dbr:Renan_Öztürk,
+        wd:Q35189281 .
+
+person:richard-leopoldo-hidalgo-jara-1967 owl:sameAs dbr:Richard_Hidalgo_\(climber\),
+        wd:Q63740022 .
+
+person:richard-quentin-agnew-1959 owl:sameAs dbr:Richard_Agnew,
+        wd:Q27662431 .
+
+person:rodrigo-chaddad-raineri-1969 owl:sameAs dbr:Rodrigo_Raineri,
+        wd:Q10363932 .
+
+person:romano-benet-1962 owl:sameAs wd:Q2164920 .
+
+person:russell-reginald-brice-1952 owl:sameAs dbr:Russell_Brice,
+        wd:Q2176905 .
+
+person:ryan-powers-waters-1973 owl:sameAs dbr:Ryan_Waters,
+        wd:Q17113826 .
+
+person:ryszard-jan-pawlowski-1950 owl:sameAs dbr:Ryszard_Pawłowski,
+        wd:Q891100 .
+
+person:samuli-mansikka-1978 owl:sameAs dbr:Samuli_Mansikka,
+        wd:Q19794119 .
+
+person:sangeeta-sindhi-bahl-1965 owl:sameAs dbr:Sangeeta_Sindhi_Bahl,
+        wd:Q54152630 .
+
+person:saray-n-kusi-khumalo-1971 owl:sameAs dbr:Saray_Khumalo,
+        wd:Q63882035 .
+
+person:satyarup-siddhanta-1983 owl:sameAs dbr:Satyarup_Siddhanta,
+        wd:Q27733881 .
+
+person:sergi-mingote-moreno-1971 owl:sameAs dbr:Sergi_Mingote,
+        wd:Q14041418 .
+
+person:sharad-kulkarni-1962 owl:sameAs dbr:Sharad_Kulkarni,
+        wd:Q116457080 .
+
+person:shehroze-kashif-2002 owl:sameAs dbr:Shehroze_Kashif,
+        wd:Q107021816 .
+
+person:shinji-tamura-1966 owl:sameAs wd:Q24870414 .
+
+person:silvia-marlene-vasquez-lavado-1974 owl:sameAs dbr:Silvia_Vasquez-Lavado,
+        wd:Q62644782 .
+
+person:silvio-mondinelli-1958 owl:sameAs dbr:Silvio_Mondinelli,
+        wd:Q1855566 .
+
+person:simone-la-terra-1981 owl:sameAs wd:Q52420329 .
+
+person:simone-moro-1967 owl:sameAs dbr:Simone_Moro,
+        wd:Q578501 .
+
+person:sophie-marie-therese-jeanne-lavaud-1968 owl:sameAs dbr:Sophie_Lavaud,
+        wd:Q56194811 .
+
+person:steven-maginelle-1973 owl:sameAs wd:Q122051616 .
+
+person:sunita-singh-choken-1985 owl:sameAs dbr:Sunita_Singh_Choken,
+        wd:Q105047445 .
+
+person:szilard-suhajda-1982 owl:sameAs dbr:Szilárd_Suhajda,
+        wd:Q84259835 .
+
+person:tahar-manai-1988 owl:sameAs wd:Q28872746 .
+
+person:tamara-lunger-1986 owl:sameAs dbr:Tamara_Lunger,
+        wd:Q2391206 .
+
+person:tejan-gurung-1995 owl:sameAs dbr:Tejan_Gurung,
+        wd:Q138075054 .
+
+person:thais-karina-herrera-jimenez-1977 owl:sameAs wd:Q127715208 .
+
+person:tomaz-jakofcic-1970 owl:sameAs wd:Q18645454 .
+
+person:tomislav-cvitanusic-1971 owl:sameAs wd:Q121308195 .
+
+person:ueli-steck-1976 owl:sameAs dbr:Ueli_Steck,
+        wd:Q676356 .
+
+person:valentyn-sypavin-1983 owl:sameAs dbr:Valentyn_Sypavin,
+        wd:Q60481232 .
+
+person:wim-eddy-lucia-smets-1968 owl:sameAs wd:Q17429338 .
+
+person:zsolt-torok-1973 owl:sameAs wd:Q60338006 .
+

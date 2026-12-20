@@ -1,0 +1,22 @@
+# CQ13 (federated, DBpedia) Does DBpedia agree with our first-ascent years?
+# Federated: the first-ascent infobox value (dbp:firstAscent) from DBpedia via the owl:sameAs
+# links to dbr: resources. The infobox field is free text ("1953-05-29", but also climbers'
+# names), so only values that start with a year are kept.
+PREFIX hkg:  <http://himalkg.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX dbp:  <http://dbpedia.org/property/>
+
+SELECT ?peak ?firstAscentYear ?dbpediaYear
+       (IF(?firstAscentYear = ?dbpediaYear, "agree", "DIFFER") AS ?verdict)
+WHERE {
+  ?k a hkg:EightThousander ; rdfs:label ?peak ; hkg:firstAscentYear ?firstAscentYear ; owl:sameAs ?dbr .
+  FILTER(STRSTARTS(STR(?dbr), "http://dbpedia.org/resource/"))
+  SERVICE <https://dbpedia.org/sparql> {
+    ?dbr dbp:firstAscent ?fa .
+    FILTER(REGEX(STR(?fa), "^[0-9]{4}"))
+  }
+  BIND(xsd:integer(SUBSTR(STR(?fa), 1, 4)) AS ?dbpediaYear)
+}
+ORDER BY ?peak

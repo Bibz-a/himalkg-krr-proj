@@ -1,0 +1,184 @@
+@prefix hkg:  <http://himalkg.org/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix peak:       <http://himalkg.org/resource/peak/> .
+@prefix exp:        <http://himalkg.org/resource/expedition/> .
+@prefix mem:        <http://himalkg.org/resource/membership/> .
+@prefix person:     <http://himalkg.org/resource/person/> .
+@prefix country:    <http://himalkg.org/resource/country/> .
+@prefix himal:      <http://himalkg.org/resource/himal/> .
+@prefix route:      <http://himalkg.org/resource/route/> .
+@prefix agency:     <http://himalkg.org/resource/agency/> .
+@prefix term:       <http://himalkg.org/resource/termination/> .
+
+###############################################################################
+#  Hand-annotated test individuals (real records from the Himalayan Database).
+#
+#  Only ASSERTED facts are written here: plain base classes (Expedition,
+#  Membership + role, Peak, ...) and property values. None of the defined
+#  classes (SuccessfulExpedition, FatalExpedition, WinterExpedition,
+#  CommercialExpedition, EightThousander, TransborderPeak, SummitMembership,
+#  NonSummitMembership, OxygenlessSummit, DeceasedMembership, StaffMembership)
+#  is asserted: the reasoner (HermiT) must infer them.
+#  Expected inferences are listed in output/reports/test_individuals_reasoning.md.
+###############################################################################
+
+<http://himalkg.org/test-individuals>
+    a owl:Ontology ;
+    owl:imports <http://himalkg.org/ontology> ;
+    rdfs:comment "Hand-annotated test individuals for the HimalKG ontology."@en .
+
+# --------------------------------------------------------------------- places
+country:nepal          a owl:NamedIndividual , hkg:Country ; rdfs:label "Nepal" .
+country:china          a owl:NamedIndividual , hkg:Country ; rdfs:label "China" .
+country:uk             a owl:NamedIndividual , hkg:Country ; rdfs:label "UK" .
+country:finland        a owl:NamedIndividual , hkg:Country ; rdfs:label "Finland" .
+country:czech-republic a owl:NamedIndividual , hkg:Country ; rdfs:label "Czech Republic" .
+country:slovakia       a owl:NamedIndividual , hkg:Country ; rdfs:label "Slovakia" .
+country:france         a owl:NamedIndividual , hkg:Country ; rdfs:label "France" .
+
+# No unique-name assumption in OWL: without this, "min 2 hasHostCountry" can
+# never be proven, because Nepal and China might be the same individual.
+[] a owl:AllDifferent ; owl:distinctMembers ( country:nepal country:china country:uk
+    country:finland country:czech-republic country:slovakia country:france ) .
+
+himal:khumbu          a owl:NamedIndividual , hkg:Himal ; rdfs:label "Khumbu" .
+himal:annapurna       a owl:NamedIndividual , hkg:Himal ; rdfs:label "Annapurna" .
+himal:manaslu-mansiri a owl:NamedIndividual , hkg:Himal ; rdfs:label "Manaslu/Mansiri" .
+
+peak:EVER a owl:NamedIndividual , hkg:Peak ;
+    rdfs:label "Everest" ; hkg:peakCode "EVER" ; hkg:heightM 8849 ; hkg:firstAscentYear 1953 ;
+    hkg:inHimal himal:khumbu ; hkg:hasHostCountry country:nepal , country:china .
+
+peak:MANA a owl:NamedIndividual , hkg:Peak ;
+    rdfs:label "Manaslu" ; hkg:peakCode "MANA" ; hkg:heightM 8163 ; hkg:firstAscentYear 1956 ;
+    hkg:inHimal himal:manaslu-mansiri ; hkg:hasHostCountry country:nepal .
+
+peak:ANN1 a owl:NamedIndividual , hkg:Peak ;
+    rdfs:label "Annapurna I" ; hkg:peakCode "ANN1" ; hkg:heightM 8091 ; hkg:firstAscentYear 1950 ;
+    hkg:inHimal himal:annapurna ; hkg:hasHostCountry country:nepal .
+
+# Control case: below 8000 m, must NOT be classified as EightThousander.
+peak:AMAD a owl:NamedIndividual , hkg:Peak ;
+    rdfs:label "Ama Dablam" ; hkg:peakCode "AMAD" ; hkg:heightM 6814 ; hkg:firstAscentYear 1961 ;
+    hkg:inHimal himal:khumbu ; hkg:hasHostCountry country:nepal .
+
+route:EVER-s-col-se-ridge a owl:NamedIndividual , hkg:Route ;
+    rdfs:label "S Col-SE Ridge (Everest)" ; hkg:routeName "S Col-SE Ridge" ; hkg:routeOn peak:EVER .
+route:ANN1-n-face a owl:NamedIndividual , hkg:Route ;
+    rdfs:label "N Face (Annapurna I)" ; hkg:routeName "N Face" ; hkg:routeOn peak:ANN1 .
+route:MANA-ne-face a owl:NamedIndividual , hkg:Route ;
+    rdfs:label "NE Face (Manaslu)" ; hkg:routeName "NE Face" ; hkg:routeOn peak:MANA .
+
+# ------------------------------------------------------------- value objects
+agency:himalayan-guides           a owl:NamedIndividual , hkg:Agency ; rdfs:label "Himalayan Guides" .
+agency:dreamers-destination-treks a owl:NamedIndividual , hkg:Agency ; rdfs:label "Dreamers Destination Treks" .
+agency:cho-oyu-trekking           a owl:NamedIndividual , hkg:Agency ; rdfs:label "Cho Oyu Trekking" .
+agency:satori-adventures          a owl:NamedIndividual , hkg:Agency ; rdfs:label "Satori Adventures" .
+
+term:success-main-peak a owl:NamedIndividual , hkg:TerminationReason ; rdfs:label "Success (main peak)" .
+term:bad-conditions-deep-snow-avalanching-falling-ice-or-rock a owl:NamedIndividual , hkg:TerminationReason ;
+    rdfs:label "Bad conditions (deep snow, avalanching, falling ice, or rock)" .
+
+# ---------------------------------------------------------------- persons
+person:kenton-edward-cool-1973 a owl:NamedIndividual , hkg:Person ;
+    hkg:name "Kenton Edward Cool" ; rdfs:label "Kenton Edward Cool (1973)" ;
+    hkg:sex "M" ; hkg:birthYear 1973 ; hkg:citizenOf country:uk .
+person:dorje-gyalzen-sherpa-1982 a owl:NamedIndividual , hkg:Person ;
+    hkg:name "Dorje Gyalzen Sherpa" ; rdfs:label "Dorje Gyalzen Sherpa (1982)" ;
+    hkg:sex "M" ; hkg:birthYear 1982 ; hkg:citizenOf country:nepal .
+person:samuli-mansikka-1978 a owl:NamedIndividual , hkg:Person ;
+    hkg:name "Samuli Mansikka" ; rdfs:label "Samuli Mansikka (1978)" ; skos:altLabel "Mika" ;
+    hkg:sex "M" ; hkg:birthYear 1978 ; hkg:citizenOf country:finland .
+person:pema-chhiring-sherpa-1980 a owl:NamedIndividual , hkg:Person ;
+    hkg:name "Pema Chhiring Sherpa" ; rdfs:label "Pema Chhiring Sherpa (1980)" ; skos:altLabel "Pemba" ;
+    hkg:sex "M" ; hkg:birthYear 1980 ; hkg:citizenOf country:nepal .
+person:pavel-bem-1963 a owl:NamedIndividual , hkg:Person ;
+    hkg:name "Pavel Bem" ; rdfs:label "Pavel Bem (1963)" ;
+    hkg:sex "M" ; hkg:birthYear 1963 ; hkg:citizenOf country:czech-republic .
+person:peter-hamor-1964 a owl:NamedIndividual , hkg:Person ;
+    hkg:name "Peter Hamor" ; rdfs:label "Peter Hamor (1964)" ;
+    hkg:sex "M" ; hkg:birthYear 1964 ; hkg:citizenOf country:slovakia .
+person:elisabeth-marie-bernadette-revol-1979 a owl:NamedIndividual , hkg:Person ;
+    hkg:name "Elisabeth Marie Bernadette Revol" ; rdfs:label "Elisabeth Marie Bernadette Revol (1979)" ;
+    hkg:sex "F" ; hkg:birthYear 1979 ; hkg:citizenOf country:france .
+
+# ------------------------------------------------------------- expeditions
+# EVER19107: commercial, successful (expected: CommercialExpedition, SuccessfulExpedition)
+exp:EVER19107 a owl:NamedIndividual , hkg:Expedition ;
+    rdfs:label "EVER19107: Everest Spring 2019" ;
+    hkg:expId "EVER19107" ; hkg:year 2019 ; hkg:totalDays 26 ; hkg:highpointM 8849 ;
+    hkg:onPeak peak:EVER ; hkg:inSeason hkg:Spring ; hkg:climbedFrom country:nepal ;
+    hkg:organisedBy agency:himalayan-guides ; hkg:followsRoute route:EVER-s-col-se-ridge ;
+    hkg:onCommercialRoute true ; hkg:terminatedBy term:success-main-peak ;
+    hkg:hasMembership mem:EVER19107-1 , mem:EVER19107-3 .
+
+# ANN115101: non-commercial, successful, two deaths (expected: SuccessfulExpedition, FatalExpedition)
+exp:ANN115101 a owl:NamedIndividual , hkg:Expedition ;
+    rdfs:label "ANN115101: Annapurna I Spring 2015" ;
+    hkg:expId "ANN115101" ; hkg:year 2015 ; hkg:totalDays 26 ; hkg:highpointM 8091 ;
+    hkg:onPeak peak:ANN1 ; hkg:inSeason hkg:Spring ; hkg:climbedFrom country:nepal ;
+    hkg:organisedBy agency:dreamers-destination-treks ; hkg:followsRoute route:ANN1-n-face ;
+    hkg:onCommercialRoute false ; hkg:terminatedBy term:success-main-peak ;
+    hkg:hasMembership mem:ANN115101-6 , mem:ANN115101-13 .
+
+# MANA15101: commercial, one oxygenless summit (expected: CommercialExpedition, SuccessfulExpedition)
+exp:MANA15101 a owl:NamedIndividual , hkg:Expedition ;
+    rdfs:label "MANA15101: Manaslu Spring 2015" ;
+    hkg:expId "MANA15101" ; hkg:year 2015 ; hkg:totalDays 27 ; hkg:highpointM 8163 ;
+    hkg:onPeak peak:MANA ; hkg:inSeason hkg:Spring ; hkg:climbedFrom country:nepal ;
+    hkg:organisedBy agency:cho-oyu-trekking ; hkg:followsRoute route:MANA-ne-face ;
+    hkg:onCommercialRoute true ; hkg:terminatedBy term:success-main-peak ;
+    hkg:hasMembership mem:MANA15101-1 , mem:MANA15101-2 .
+
+# MANA16401: winter, turned back (expected: WinterExpedition, CommercialExpedition; NOT Successful)
+exp:MANA16401 a owl:NamedIndividual , hkg:Expedition ;
+    rdfs:label "MANA16401: Manaslu Winter 2016" ;
+    hkg:expId "MANA16401" ; hkg:year 2016 ; hkg:totalDays 23 ; hkg:highpointM 7300 ;
+    hkg:onPeak peak:MANA ; hkg:inSeason hkg:Winter ; hkg:climbedFrom country:nepal ;
+    hkg:organisedBy agency:satori-adventures ; hkg:followsRoute route:MANA-ne-face ;
+    hkg:onCommercialRoute true ;
+    hkg:terminatedBy term:bad-conditions-deep-snow-avalanching-falling-ice-or-rock ;
+    hkg:hasMembership mem:MANA16401-1 .
+
+# ------------------------------------------------------------- memberships
+# Leader, summit with O2 (expected: SummitMembership)
+mem:EVER19107-1 a owl:NamedIndividual , hkg:LeaderMembership ;
+    hkg:ofPerson person:kenton-edward-cool-1973 ; hkg:roleTitle "Leader" ;
+    hkg:summited true ; hkg:usedOxygen true .
+
+# Hired, summit with O2 (expected: SummitMembership, StaffMembership)
+mem:EVER19107-3 a owl:NamedIndividual , hkg:HiredMembership ;
+    hkg:ofPerson person:dorje-gyalzen-sherpa-1982 ; hkg:roleTitle "H-A Worker" ;
+    hkg:summited true ; hkg:usedOxygen true .
+
+# Climber, oxygenless summit, died in a fall at 7400 m
+# (expected: SummitMembership, OxygenlessSummit, DeceasedMembership)
+mem:ANN115101-6 a owl:NamedIndividual , hkg:ClimberMembership ;
+    hkg:ofPerson person:samuli-mansikka-1978 ; hkg:roleTitle "Climber" ;
+    hkg:summited true ; hkg:usedOxygen false ;
+    hkg:diedOf hkg:Fall ; hkg:deathHeightM 7400 .
+
+# Hired, summit with O2, died in a fall at 7400 m
+# (expected: SummitMembership, StaffMembership, DeceasedMembership)
+mem:ANN115101-13 a owl:NamedIndividual , hkg:HiredMembership ;
+    hkg:ofPerson person:pema-chhiring-sherpa-1980 ; hkg:roleTitle "H-A Worker" ;
+    hkg:summited true ; hkg:usedOxygen true ;
+    hkg:diedOf hkg:Fall ; hkg:deathHeightM 7400 .
+
+# Leader, no summit, no O2 (expected: NonSummitMembership, via the complement)
+mem:MANA15101-1 a owl:NamedIndividual , hkg:LeaderMembership ;
+    hkg:ofPerson person:peter-hamor-1964 ; hkg:roleTitle "Leader" ;
+    hkg:summited false ; hkg:usedOxygen false .
+
+# Climber, oxygenless summit (expected: SummitMembership, OxygenlessSummit)
+mem:MANA15101-2 a owl:NamedIndividual , hkg:ClimberMembership ;
+    hkg:ofPerson person:pavel-bem-1963 ; hkg:roleTitle "Climber" ;
+    hkg:summited true ; hkg:usedOxygen false .
+
+# Winter leader, turned back (expected: NonSummitMembership)
+mem:MANA16401-1 a owl:NamedIndividual , hkg:LeaderMembership ;
+    hkg:ofPerson person:elisabeth-marie-bernadette-revol-1979 ; hkg:roleTitle "Leader" ;
+    hkg:summited false ; hkg:usedOxygen false .

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}HimalKG{% endblock %} · HimalKG</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="/">HimalKG<span>Himalayan expeditions risk explorer</span></a>
+    <nav>
+      {% set p = request.path %}
+      <a href="/" class="{{ 'active' if p == '/' }}">Dashboard</a>
+      <a href="/agencies" class="{{ 'active' if p.startswith('/agencies') }}">Agencies</a>
+      <a href="/climbers" class="{{ 'active' if p.startswith('/climbers') }}">Climbers</a>
+      <a href="/queries" class="{{ 'active' if p.startswith('/queries') }}">Competency questions</a>
+      <a href="/explore" class="{{ 'active' if p.startswith('/explore') }}">Graph explorer</a>
+      <a href="/ontology" class="{{ 'active' if p.startswith('/ontology') }}">Ontology</a>
+      <a href="/sparql" class="{{ 'active' if p.startswith('/sparql') }}">SPARQL</a>
+    </nav>
+  </div>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer>
+  Data: Himalayan Database (Kaggle export, CC0), eight-thousanders in Nepal 2015–2024, linked to Wikidata and DBpedia.
+  Back end: {{ backend_name }}. Canonical URIs live under <code>{{ canonical_base }}</code> and are served here under <code>/resource/</code>.
+</footer>
+</body>
+</html>

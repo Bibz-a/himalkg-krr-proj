@@ -1,0 +1,19 @@
+# CQ2  What are the causes and heights of deaths on each peak?
+# Uses: asserted data (hkg:diedOf, hkg:deathHeightM); cause labels come from the ontology.
+PREFIX hkg:     <http://himalkg.org/ontology#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX country: <http://himalkg.org/resource/country/>
+
+SELECT ?peak ?cause (COUNT(?m) AS ?deaths)
+       (MIN(?h) AS ?minHeightM) (ROUND(AVG(?h)) AS ?avgHeightM) (MAX(?h) AS ?maxHeightM)
+WHERE {
+  ?e hkg:onPeak ?k ; hkg:hasMembership ?m .
+  ?m hkg:diedOf ?c .
+  ?c rdfs:label ?cause .
+  ?k rdfs:label ?peak .
+  OPTIONAL { ?m hkg:deathHeightM ?h }
+}
+GROUP BY ?peak ?cause
+ORDER BY ?peak DESC(?deaths)

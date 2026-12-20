@@ -1,0 +1,817 @@
+@prefix agency: <http://himalkg.org/resource/agency/> .
+@prefix country: <http://himalkg.org/resource/country/> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix exp: <http://himalkg.org/resource/expedition/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix himal: <http://himalkg.org/resource/himal/> .
+@prefix hkg: <http://himalkg.org/ontology#> .
+@prefix mem: <http://himalkg.org/resource/membership/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix peak: <http://himalkg.org/resource/peak/> .
+@prefix person: <http://himalkg.org/resource/person/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix route: <http://himalkg.org/resource/route/> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix term: <http://himalkg.org/resource/termination/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://himalkg.org/ontology> a owl:Ontology ;
+    dcterms:creator "Labiba Ahmad (2024260)",
+        "Maimoona Saboor (2024270)" ;
+    dcterms:description "Ontology for expeditions to Nepal's eight-thousand-metre peaks, built from the Himalayan Database (Kaggle CSV export). Models expeditions, peaks, routes, agencies, people and their per-expedition memberships, with defined classes for success, fatality, winter, commercial, oxygenless and staff categories."@en ;
+    dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/> ;
+    dcterms:source <https://www.kaggle.com/datasets/siddharth0935/himalayan-expeditions> ;
+    dcterms:title "HimalKG: Himalayan Expeditions Ontology"@en ;
+    rdfs:comment "AI311 Knowledge Representation and Problem Solving, Fall 2026."@en ;
+    owl:versionInfo "1.0" .
+
+hkg:CommercialExpedition a owl:Class ;
+    rdfs:label "Commercial expedition"@en ;
+    rdfs:comment "Defined: an expedition flagged as climbing on a commercial route (comrte = TRUE)."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( hkg:Expedition [ a owl:Restriction ;
+                        owl:hasValue true ;
+                        owl:onProperty hkg:onCommercialRoute ] ) ] .
+
+hkg:EightThousander a owl:Class ;
+    rdfs:label "Eight-thousander"@en ;
+    rdfs:comment "Defined (datatype facet restriction): a peak whose height is at least 8000 m."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( hkg:Peak [ a owl:Restriction ;
+                        owl:onProperty hkg:heightM ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:minInclusive 8000 ] ) ] ] ) ] .
+
+hkg:FatalExpedition a owl:Class ;
+    rdfs:label "Fatal expedition"@en ;
+    rdfs:comment "Defined: an expedition on which at least one member (hired or not) died."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( hkg:Expedition [ a owl:Restriction ;
+                        owl:onProperty hkg:hasMembership ;
+                        owl:someValuesFrom hkg:DeceasedMembership ] ) ] .
+
+hkg:NonSummitMembership a owl:Class ;
+    rdfs:label "Non-summit membership"@en ;
+    rdfs:comment "Defined (complement): a membership that is not a summit membership. Because summited is functional, an explicit summited = false lets the reasoner prove membership here despite the open-world assumption."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( hkg:Membership [ a owl:Class ;
+                        owl:complementOf hkg:SummitMembership ] ) ] .
+
+hkg:OxygenlessSummit a owl:Class ;
+    rdfs:label "Oxygenless summit"@en ;
+    rdfs:comment "Defined (intersection): a summit made with usedOxygen explicitly false. Members with unknown oxygen use are, correctly, not classified."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( hkg:SummitMembership [ a owl:Restriction ;
+                        owl:hasValue false ;
+                        owl:onProperty hkg:usedOxygen ] ) ] .
+
+hkg:StaffMembership a owl:Class ;
+    rdfs:label "Staff membership"@en ;
+    rdfs:comment "Defined (union): hired or support personnel."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( hkg:HiredMembership hkg:SupportMembership ) ] .
+
+hkg:SuccessfulExpedition a owl:Class ;
+    rdfs:label "Successful expedition"@en ;
+    rdfs:comment "Defined: an expedition with at least one member who reached the main summit."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( hkg:Expedition [ a owl:Restriction ;
+                        owl:onProperty hkg:hasMembership ;
+                        owl:someValuesFrom hkg:SummitMembership ] ) ] .
+
+hkg:TransborderPeak a owl:Class ;
+    rdfs:label "Transborder peak"@en ;
+    rdfs:comment "Defined (cardinality restriction): a peak hosted by at least two distinct countries. Requires the country individuals to be declared owl:AllDifferent, because OWL makes no unique-name assumption."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( hkg:Peak [ a owl:Restriction ;
+                        owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                        owl:onClass hkg:Country ;
+                        owl:onProperty hkg:hasHostCountry ] ) ] .
+
+hkg:WinterExpedition a owl:Class ;
+    rdfs:label "Winter expedition"@en ;
+    rdfs:comment "Defined: an expedition in the Winter season."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( hkg:Expedition [ a owl:Restriction ;
+                        owl:hasValue hkg:Winter ;
+                        owl:onProperty hkg:inSeason ] ) ] .
+
+hkg:birthYear a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "birth year"@en ;
+    rdfs:domain hkg:Person ;
+    rdfs:range xsd:integer .
+
+hkg:citizenOf a owl:ObjectProperty ;
+    rdfs:label "citizen of"@en ;
+    rdfs:comment "Not functional: dual citizenships (e.g. Turkey/USA) are recorded."@en ;
+    rdfs:domain hkg:Person ;
+    rdfs:range hkg:Country .
+
+hkg:climbedFrom a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "climbed from"@en ;
+    rdfs:comment "Host country of the expedition's permit, i.e. the side the peak was climbed from (Nepal or China). Kept separate from hasHostCountry because it relates an expedition, not a peak."@en ;
+    rdfs:domain hkg:Expedition ;
+    rdfs:range hkg:Country .
+
+hkg:deathHeightM a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "death height (m)"@en ;
+    rdfs:domain hkg:Membership ;
+    rdfs:range xsd:integer .
+
+hkg:expId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "expedition ID"@en ;
+    rdfs:domain hkg:Expedition ;
+    rdfs:range xsd:string .
+
+hkg:firstAscentYear a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "first ascent year"@en ;
+    rdfs:domain hkg:Peak ;
+    rdfs:range xsd:integer .
+
+hkg:followsRoute a owl:ObjectProperty ;
+    rdfs:label "follows route"@en ;
+    rdfs:domain hkg:Expedition ;
+    rdfs:range hkg:Route .
+
+hkg:hasSummited a owl:ObjectProperty ;
+    rdfs:label "has summited"@en ;
+    rdfs:comment "Derived by the SWRL rule SummitMembership(?m) ^ ofPerson(?m,?p) ^ membershipOf(?m,?e) ^ onPeak(?e,?k) -> hasSummited(?p,?k). Not asserted in the data."@en ;
+    rdfs:domain hkg:Person ;
+    rdfs:range hkg:Peak .
+
+hkg:highpointM a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "high point (m)"@en ;
+    rdfs:domain hkg:Expedition ;
+    rdfs:range xsd:integer .
+
+hkg:inHimal a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "in himal"@en ;
+    rdfs:domain hkg:Peak ;
+    rdfs:range hkg:Himal .
+
+hkg:name a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "name"@en ;
+    rdfs:domain hkg:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:name .
+
+hkg:organisedBy a owl:ObjectProperty ;
+    rdfs:label "organised by"@en ;
+    rdfs:domain hkg:Expedition ;
+    rdfs:range hkg:Agency .
+
+hkg:peakCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "peak code"@en ;
+    rdfs:comment "Himalayan Database peak ID, e.g. EVER."@en ;
+    rdfs:domain hkg:Peak ;
+    rdfs:range xsd:string .
+
+hkg:roleTitle a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "role title"@en ;
+    rdfs:comment "Original free-text status from the source (e.g. 'H-A Worker'), kept for provenance."@en ;
+    rdfs:domain hkg:Membership ;
+    rdfs:range xsd:string .
+
+hkg:routeName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "route name"@en ;
+    rdfs:domain hkg:Route ;
+    rdfs:range xsd:string .
+
+hkg:routeOn a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "route on"@en ;
+    rdfs:comment "The peak a route climbs. Functional."@en ;
+    rdfs:domain hkg:Route ;
+    rdfs:range hkg:Peak .
+
+hkg:sex a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "sex"@en ;
+    rdfs:comment "M, F or X as recorded."@en ;
+    rdfs:domain hkg:Person ;
+    rdfs:range xsd:string .
+
+hkg:summitDate a owl:DatatypeProperty ;
+    rdfs:label "summit date"@en ;
+    rdfs:comment "Date of the member's first summit, as an xsd:date literal. No rdfs:range is declared because xsd:date is not in the OWL 2 datatype map and would make OWL 2 reasoners (HermiT) reject the ontology."@en ;
+    rdfs:domain hkg:Membership .
+
+hkg:terminatedBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "terminated by"@en ;
+    rdfs:domain hkg:Expedition ;
+    rdfs:range hkg:TerminationReason .
+
+hkg:totalDays a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "total days"@en ;
+    rdfs:comment "Days from base camp to termination."@en ;
+    rdfs:domain hkg:Expedition ;
+    rdfs:range xsd:integer .
+
+hkg:year a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "year"@en ;
+    rdfs:domain hkg:Expedition ;
+    rdfs:range xsd:integer .
+
+exp:ANN115101 a hkg:Expedition,
+        owl:NamedIndividual ;
+    rdfs:label "ANN115101: Annapurna I Spring 2015" ;
+    hkg:climbedFrom country:nepal ;
+    hkg:expId "ANN115101" ;
+    hkg:followsRoute route:ANN1-n-face ;
+    hkg:hasMembership mem:ANN115101-13,
+        mem:ANN115101-6 ;
+    hkg:highpointM 8091 ;
+    hkg:inSeason hkg:Spring ;
+    hkg:onCommercialRoute false ;
+    hkg:onPeak peak:ANN1 ;
+    hkg:organisedBy agency:dreamers-destination-treks ;
+    hkg:terminatedBy term:success-main-peak ;
+    hkg:totalDays 26 ;
+    hkg:year 2015 .
+
+exp:EVER19107 a hkg:Expedition,
+        owl:NamedIndividual ;
+    rdfs:label "EVER19107: Everest Spring 2019" ;
+    hkg:climbedFrom country:nepal ;
+    hkg:expId "EVER19107" ;
+    hkg:followsRoute route:EVER-s-col-se-ridge ;
+    hkg:hasMembership mem:EVER19107-1,
+        mem:EVER19107-3 ;
+    hkg:highpointM 8849 ;
+    hkg:inSeason hkg:Spring ;
+    hkg:onCommercialRoute true ;
+    hkg:onPeak peak:EVER ;
+    hkg:organisedBy agency:himalayan-guides ;
+    hkg:terminatedBy term:success-main-peak ;
+    hkg:totalDays 26 ;
+    hkg:year 2019 .
+
+exp:MANA15101 a hkg:Expedition,
+        owl:NamedIndividual ;
+    rdfs:label "MANA15101: Manaslu Spring 2015" ;
+    hkg:climbedFrom country:nepal ;
+    hkg:expId "MANA15101" ;
+    hkg:followsRoute route:MANA-ne-face ;
+    hkg:hasMembership mem:MANA15101-1,
+        mem:MANA15101-2 ;
+    hkg:highpointM 8163 ;
+    hkg:inSeason hkg:Spring ;
+    hkg:onCommercialRoute true ;
+    hkg:onPeak peak:MANA ;
+    hkg:organisedBy agency:cho-oyu-trekking ;
+    hkg:terminatedBy term:success-main-peak ;
+    hkg:totalDays 27 ;
+    hkg:year 2015 .
+
+exp:MANA16401 a hkg:Expedition,
+        owl:NamedIndividual ;
+    rdfs:label "MANA16401: Manaslu Winter 2016" ;
+    hkg:climbedFrom country:nepal ;
+    hkg:expId "MANA16401" ;
+    hkg:followsRoute route:MANA-ne-face ;
+    hkg:hasMembership mem:MANA16401-1 ;
+    hkg:highpointM 7300 ;
+    hkg:inSeason hkg:Winter ;
+    hkg:onCommercialRoute true ;
+    hkg:onPeak peak:MANA ;
+    hkg:organisedBy agency:satori-adventures ;
+    hkg:terminatedBy term:bad-conditions-deep-snow-avalanching-falling-ice-or-rock ;
+    hkg:totalDays 23 ;
+    hkg:year 2016 .
+
+peak:AMAD a hkg:Peak,
+        owl:NamedIndividual ;
+    rdfs:label "Ama Dablam" ;
+    hkg:firstAscentYear 1961 ;
+    hkg:hasHostCountry country:nepal ;
+    hkg:heightM 6814 ;
+    hkg:inHimal himal:khumbu ;
+    hkg:peakCode "AMAD" .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:source a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+skos:altLabel a owl:AnnotationProperty .
+
+skos:closeMatch a owl:AnnotationProperty .
+
+dbo:Mountain a owl:Class ;
+    rdfs:label "Mountain (DBpedia ontology)"@en .
+
+hkg:DeceasedMembership a owl:Class ;
+    rdfs:label "Deceased membership"@en ;
+    rdfs:comment "Defined (range restriction): a membership during which the person died of some death cause."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( hkg:Membership [ a owl:Restriction ;
+                        owl:onProperty hkg:diedOf ;
+                        owl:someValuesFrom hkg:DeathCause ] ) ] .
+
+hkg:diedOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "died of"@en ;
+    rdfs:comment "Primary cause of death."@en ;
+    rdfs:domain hkg:Membership ;
+    rdfs:range hkg:DeathCause .
+
+hkg:heightM a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "height (m)"@en ;
+    rdfs:domain hkg:Peak ;
+    rdfs:range xsd:integer .
+
+hkg:ofPerson a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "of person"@en ;
+    rdfs:domain hkg:Membership ;
+    rdfs:range hkg:Person .
+
+hkg:onCommercialRoute a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "on commercial route"@en ;
+    rdfs:domain hkg:Expedition ;
+    rdfs:range xsd:boolean .
+
+hkg:onPeak a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "on peak"@en ;
+    rdfs:comment "The peak an expedition attempted. Functional."@en ;
+    rdfs:domain hkg:Expedition ;
+    rdfs:range hkg:Peak .
+
+hkg:summited a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "summited"@en ;
+    rdfs:comment "TRUE if the member reached the main summit (disproved claims count as FALSE). Functional, which is what makes the NonSummitMembership complement provable."@en ;
+    rdfs:domain hkg:Membership ;
+    rdfs:range xsd:boolean .
+
+hkg:usedOxygen a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "used oxygen"@en ;
+    rdfs:comment "Asserted only when the source states it (mo2used / mo2none). Absent = unknown."@en ;
+    rdfs:domain hkg:Membership ;
+    rdfs:range xsd:boolean .
+
+agency:cho-oyu-trekking a hkg:Agency,
+        owl:NamedIndividual ;
+    rdfs:label "Cho Oyu Trekking" .
+
+agency:dreamers-destination-treks a hkg:Agency,
+        owl:NamedIndividual ;
+    rdfs:label "Dreamers Destination Treks" .
+
+agency:himalayan-guides a hkg:Agency,
+        owl:NamedIndividual ;
+    rdfs:label "Himalayan Guides" .
+
+agency:satori-adventures a hkg:Agency,
+        owl:NamedIndividual ;
+    rdfs:label "Satori Adventures" .
+
+himal:annapurna a hkg:Himal,
+        owl:NamedIndividual ;
+    rdfs:label "Annapurna" .
+
+himal:manaslu-mansiri a hkg:Himal,
+        owl:NamedIndividual ;
+    rdfs:label "Manaslu/Mansiri" .
+
+mem:ANN115101-13 a hkg:HiredMembership,
+        owl:NamedIndividual ;
+    hkg:deathHeightM 7400 ;
+    hkg:diedOf hkg:Fall ;
+    hkg:ofPerson person:pema-chhiring-sherpa-1980 ;
+    hkg:roleTitle "H-A Worker" ;
+    hkg:summited true ;
+    hkg:usedOxygen true .
+
+mem:ANN115101-6 a hkg:ClimberMembership,
+        owl:NamedIndividual ;
+    hkg:deathHeightM 7400 ;
+    hkg:diedOf hkg:Fall ;
+    hkg:ofPerson person:samuli-mansikka-1978 ;
+    hkg:roleTitle "Climber" ;
+    hkg:summited true ;
+    hkg:usedOxygen false .
+
+mem:EVER19107-1 a hkg:LeaderMembership,
+        owl:NamedIndividual ;
+    hkg:ofPerson person:kenton-edward-cool-1973 ;
+    hkg:roleTitle "Leader" ;
+    hkg:summited true ;
+    hkg:usedOxygen true .
+
+mem:EVER19107-3 a hkg:HiredMembership,
+        owl:NamedIndividual ;
+    hkg:ofPerson person:dorje-gyalzen-sherpa-1982 ;
+    hkg:roleTitle "H-A Worker" ;
+    hkg:summited true ;
+    hkg:usedOxygen true .
+
+mem:MANA15101-1 a hkg:LeaderMembership,
+        owl:NamedIndividual ;
+    hkg:ofPerson person:peter-hamor-1964 ;
+    hkg:roleTitle "Leader" ;
+    hkg:summited false ;
+    hkg:usedOxygen false .
+
+mem:MANA15101-2 a hkg:ClimberMembership,
+        owl:NamedIndividual ;
+    hkg:ofPerson person:pavel-bem-1963 ;
+    hkg:roleTitle "Climber" ;
+    hkg:summited true ;
+    hkg:usedOxygen false .
+
+mem:MANA16401-1 a hkg:LeaderMembership,
+        owl:NamedIndividual ;
+    hkg:ofPerson person:elisabeth-marie-bernadette-revol-1979 ;
+    hkg:roleTitle "Leader" ;
+    hkg:summited false ;
+    hkg:usedOxygen false .
+
+person:dorje-gyalzen-sherpa-1982 a hkg:Person,
+        owl:NamedIndividual ;
+    rdfs:label "Dorje Gyalzen Sherpa (1982)" ;
+    hkg:birthYear 1982 ;
+    hkg:citizenOf country:nepal ;
+    hkg:name "Dorje Gyalzen Sherpa" ;
+    hkg:sex "M" .
+
+person:elisabeth-marie-bernadette-revol-1979 a hkg:Person,
+        owl:NamedIndividual ;
+    rdfs:label "Elisabeth Marie Bernadette Revol (1979)" ;
+    hkg:birthYear 1979 ;
+    hkg:citizenOf country:france ;
+    hkg:name "Elisabeth Marie Bernadette Revol" ;
+    hkg:sex "F" .
+
+person:kenton-edward-cool-1973 a hkg:Person,
+        owl:NamedIndividual ;
+    rdfs:label "Kenton Edward Cool (1973)" ;
+    hkg:birthYear 1973 ;
+    hkg:citizenOf country:uk ;
+    hkg:name "Kenton Edward Cool" ;
+    hkg:sex "M" .
+
+person:pavel-bem-1963 a hkg:Person,
+        owl:NamedIndividual ;
+    rdfs:label "Pavel Bem (1963)" ;
+    hkg:birthYear 1963 ;
+    hkg:citizenOf country:czech-republic ;
+    hkg:name "Pavel Bem" ;
+    hkg:sex "M" .
+
+person:pema-chhiring-sherpa-1980 a hkg:Person,
+        owl:NamedIndividual ;
+    rdfs:label "Pema Chhiring Sherpa (1980)" ;
+    hkg:birthYear 1980 ;
+    hkg:citizenOf country:nepal ;
+    hkg:name "Pema Chhiring Sherpa" ;
+    hkg:sex "M" ;
+    skos:altLabel "Pemba" .
+
+person:peter-hamor-1964 a hkg:Person,
+        owl:NamedIndividual ;
+    rdfs:label "Peter Hamor (1964)" ;
+    hkg:birthYear 1964 ;
+    hkg:citizenOf country:slovakia ;
+    hkg:name "Peter Hamor" ;
+    hkg:sex "M" .
+
+person:samuli-mansikka-1978 a hkg:Person,
+        owl:NamedIndividual ;
+    rdfs:label "Samuli Mansikka (1978)" ;
+    hkg:birthYear 1978 ;
+    hkg:citizenOf country:finland ;
+    hkg:name "Samuli Mansikka" ;
+    hkg:sex "M" ;
+    skos:altLabel "Mika" .
+
+route:ANN1-n-face a hkg:Route,
+        owl:NamedIndividual ;
+    rdfs:label "N Face (Annapurna I)" ;
+    hkg:routeName "N Face" ;
+    hkg:routeOn peak:ANN1 .
+
+route:EVER-s-col-se-ridge a hkg:Route,
+        owl:NamedIndividual ;
+    rdfs:label "S Col-SE Ridge (Everest)" ;
+    hkg:routeName "S Col-SE Ridge" ;
+    hkg:routeOn peak:EVER .
+
+term:bad-conditions-deep-snow-avalanching-falling-ice-or-rock a hkg:TerminationReason,
+        owl:NamedIndividual ;
+    rdfs:label "Bad conditions (deep snow, avalanching, falling ice, or rock)" .
+
+foaf:Person a owl:Class ;
+    rdfs:label "Person (FOAF)"@en .
+
+foaf:name a owl:DatatypeProperty .
+
+schema:Country a owl:Class ;
+    rdfs:label "Country (schema.org)"@en .
+
+schema:Event a owl:Class ;
+    rdfs:label "Event (schema.org)"@en .
+
+schema:Organization a owl:Class ;
+    rdfs:label "Organization (schema.org)"@en .
+
+hkg:AMS a hkg:DeathCause,
+        owl:NamedIndividual ;
+    rdfs:label "Acute mountain sickness"@en .
+
+hkg:Autumn a hkg:Season,
+        owl:NamedIndividual ;
+    rdfs:label "Autumn"@en .
+
+hkg:Avalanche a hkg:DeathCause,
+        owl:NamedIndividual ;
+    rdfs:label "Avalanche"@en .
+
+hkg:Crevasse a hkg:DeathCause,
+        owl:NamedIndividual ;
+    rdfs:label "Crevasse"@en .
+
+hkg:Disappearance a hkg:DeathCause,
+        owl:NamedIndividual ;
+    rdfs:label "Disappearance (unexplained)"@en .
+
+hkg:Exhaustion a hkg:DeathCause,
+        owl:NamedIndividual ;
+    rdfs:label "Exhaustion"@en .
+
+hkg:Exposure a hkg:DeathCause,
+        owl:NamedIndividual ;
+    rdfs:label "Exposure / frostbite"@en .
+
+hkg:FallingRockIce a hkg:DeathCause,
+        owl:NamedIndividual ;
+    rdfs:label "Falling rock / ice"@en .
+
+hkg:IcefallCollapse a hkg:DeathCause,
+        owl:NamedIndividual ;
+    rdfs:label "Icefall collapse"@en .
+
+hkg:Illness a hkg:DeathCause,
+        owl:NamedIndividual ;
+    rdfs:label "Illness (non-AMS)"@en .
+
+hkg:OtherCause a hkg:DeathCause,
+        owl:NamedIndividual ;
+    rdfs:label "Other"@en .
+
+hkg:Summer a hkg:Season,
+        owl:NamedIndividual ;
+    rdfs:label "Summer"@en ;
+    rdfs:comment "Monsoon season. No expeditions in the 2015-2024 eight-thousander subset, but kept so the enumeration is complete."@en .
+
+hkg:SupportMembership a owl:Class ;
+    rdfs:label "Support membership"@en ;
+    rdfs:comment "Non-hired member in a support role: doctor, cameraman, base-camp manager, cook, etc."@en ;
+    rdfs:subClassOf hkg:Membership .
+
+hkg:hasHostCountry a owl:ObjectProperty ;
+    rdfs:label "has host country"@en ;
+    rdfs:comment "Country in whose territory (or on whose border) the peak lies."@en ;
+    rdfs:domain hkg:Peak ;
+    rdfs:range hkg:Country .
+
+hkg:hasMembership a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has membership"@en ;
+    rdfs:comment "Inverse functional: a membership belongs to at most one expedition."@en ;
+    rdfs:domain hkg:Expedition ;
+    rdfs:range hkg:Membership ;
+    owl:inverseOf hkg:membershipOf .
+
+hkg:inSeason a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "in season"@en ;
+    rdfs:comment "Season of the expedition. Functional."@en ;
+    rdfs:domain hkg:Expedition ;
+    rdfs:range hkg:Season .
+
+hkg:membershipOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "membership of"@en ;
+    rdfs:domain hkg:Membership ;
+    rdfs:range hkg:Expedition .
+
+country:china a hkg:Country,
+        owl:NamedIndividual ;
+    rdfs:label "China" .
+
+country:czech-republic a hkg:Country,
+        owl:NamedIndividual ;
+    rdfs:label "Czech Republic" .
+
+country:finland a hkg:Country,
+        owl:NamedIndividual ;
+    rdfs:label "Finland" .
+
+country:france a hkg:Country,
+        owl:NamedIndividual ;
+    rdfs:label "France" .
+
+country:slovakia a hkg:Country,
+        owl:NamedIndividual ;
+    rdfs:label "Slovakia" .
+
+country:uk a hkg:Country,
+        owl:NamedIndividual ;
+    rdfs:label "UK" .
+
+himal:khumbu a hkg:Himal,
+        owl:NamedIndividual ;
+    rdfs:label "Khumbu" .
+
+peak:ANN1 a hkg:Peak,
+        owl:NamedIndividual ;
+    rdfs:label "Annapurna I" ;
+    hkg:firstAscentYear 1950 ;
+    hkg:hasHostCountry country:nepal ;
+    hkg:heightM 8091 ;
+    hkg:inHimal himal:annapurna ;
+    hkg:peakCode "ANN1" .
+
+peak:EVER a hkg:Peak,
+        owl:NamedIndividual ;
+    rdfs:label "Everest" ;
+    hkg:firstAscentYear 1953 ;
+    hkg:hasHostCountry country:china,
+        country:nepal ;
+    hkg:heightM 8849 ;
+    hkg:inHimal himal:khumbu ;
+    hkg:peakCode "EVER" .
+
+route:MANA-ne-face a hkg:Route,
+        owl:NamedIndividual ;
+    rdfs:label "NE Face (Manaslu)" ;
+    hkg:routeName "NE Face" ;
+    hkg:routeOn peak:MANA .
+
+hkg:ClimberMembership a owl:Class ;
+    rdfs:label "Climber membership"@en ;
+    rdfs:comment "A regular, non-hired, non-leading climbing member."@en ;
+    rdfs:subClassOf hkg:Membership .
+
+hkg:SummitMembership a owl:Class ;
+    rdfs:label "Summit membership"@en ;
+    rdfs:comment "Defined: a membership whose person reached the main summit."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( hkg:Membership [ a owl:Restriction ;
+                        owl:hasValue true ;
+                        owl:onProperty hkg:summited ] ) ] .
+
+peak:MANA a hkg:Peak,
+        owl:NamedIndividual ;
+    rdfs:label "Manaslu" ;
+    hkg:firstAscentYear 1956 ;
+    hkg:hasHostCountry country:nepal ;
+    hkg:heightM 8163 ;
+    hkg:inHimal himal:manaslu-mansiri ;
+    hkg:peakCode "MANA" .
+
+term:success-main-peak a hkg:TerminationReason,
+        owl:NamedIndividual ;
+    rdfs:label "Success (main peak)" .
+
+hkg:Fall a hkg:DeathCause,
+        owl:NamedIndividual ;
+    rdfs:label "Fall"@en .
+
+hkg:HiredMembership a owl:Class ;
+    rdfs:label "Hired membership"@en ;
+    rdfs:comment "Hired high-altitude personnel (e.g. H-A workers, sirdars, guides employed by the expedition)."@en ;
+    rdfs:subClassOf hkg:Membership .
+
+hkg:LeaderMembership a owl:Class ;
+    rdfs:label "Leader membership"@en ;
+    rdfs:comment "Expedition leader, co-leader or deputy leader (not hired)."@en ;
+    rdfs:subClassOf hkg:Membership .
+
+hkg:TerminationReason a owl:Class ;
+    rdfs:label "Termination reason"@en ;
+    rdfs:comment "The primary reason an expedition ended (success, weather, conditions, illness, ...)."@en .
+
+hkg:Winter a hkg:Season,
+        owl:NamedIndividual ;
+    rdfs:label "Winter"@en .
+
+hkg:Himal a owl:Class ;
+    rdfs:label "Himal"@en ;
+    rdfs:comment "A Himalayan mountain range / sub-range used by the Himalayan Database to group peaks."@en .
+
+hkg:Spring a hkg:Season,
+        owl:NamedIndividual ;
+    rdfs:label "Spring"@en .
+
+hkg:Agency a owl:Class ;
+    rdfs:label "Agency"@en ;
+    rdfs:comment "Trekking / expedition agency that organises an expedition."@en ;
+    rdfs:subClassOf schema:Organization .
+
+hkg:Route a owl:Class ;
+    rdfs:label "Route"@en ;
+    rdfs:comment "A named climbing route on a specific peak (e.g. S Col-SE Ridge on Everest)."@en .
+
+hkg:Season a owl:Class ;
+    rdfs:label "Season"@en ;
+    rdfs:comment "Defined (enumeration): the four Himalayan climbing seasons."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( hkg:Spring hkg:Summer hkg:Autumn hkg:Winter ) ] .
+
+country:nepal a hkg:Country,
+        owl:NamedIndividual ;
+    rdfs:label "Nepal" .
+
+hkg:Country a owl:Class ;
+    rdfs:label "Country"@en ;
+    rdfs:comment "A country, as citizenship of a person, host of a peak, or permit-issuing side of an expedition."@en ;
+    rdfs:subClassOf schema:Country .
+
+hkg:DeathCause a owl:Class ;
+    rdfs:label "Death cause"@en ;
+    rdfs:comment "Defined (enumeration): the eleven primary causes of death used by the Himalayan Database."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( hkg:AMS hkg:Avalanche hkg:Fall hkg:Exhaustion hkg:Illness hkg:Disappearance hkg:Exposure hkg:Crevasse hkg:IcefallCollapse hkg:FallingRockIce hkg:OtherCause ) ] .
+
+hkg:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:comment "A human being who took part in one or more expeditions. Identified by cleaned name + year of birth."@en ;
+    rdfs:subClassOf foaf:Person .
+
+hkg:Peak a owl:Class ;
+    rdfs:label "Peak"@en ;
+    rdfs:comment "A summit listed in the Himalayan Database (one row of peaks.csv)."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty hkg:hasHostCountry ;
+            owl:someValuesFrom hkg:Country ],
+        dbo:Mountain .
+
+hkg:Membership a owl:Class ;
+    rdfs:label "Membership"@en ;
+    rdfs:comment "Reification of one person's participation in one expedition (one row of members.csv). Carries the per-expedition facts: role, summit, oxygen, death."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass hkg:Person ;
+            owl:onProperty hkg:ofPerson ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass hkg:Expedition ;
+            owl:onProperty hkg:membershipOf ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+hkg:Expedition a owl:Class ;
+    rdfs:label "Expedition"@en ;
+    rdfs:comment "One team's permitted attempt on one peak in one season (one row of exped.csv)."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass hkg:Peak ;
+            owl:onProperty hkg:onPeak ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass hkg:Season ;
+            owl:onProperty hkg:inSeason ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        schema:Event .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( hkg:Expedition hkg:Peak hkg:Himal hkg:Route hkg:Country hkg:Person hkg:Membership hkg:Agency hkg:Season hkg:DeathCause hkg:TerminationReason ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( hkg:LeaderMembership hkg:ClimberMembership hkg:HiredMembership hkg:SupportMembership ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( hkg:Spring hkg:Summer hkg:Autumn hkg:Winter ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( hkg:AMS hkg:Avalanche hkg:Fall hkg:Exhaustion hkg:Illness hkg:Disappearance hkg:Exposure hkg:Crevasse hkg:IcefallCollapse hkg:FallingRockIce hkg:OtherCause ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( country:nepal country:china country:uk country:finland country:czech-republic country:slovakia country:france ) .
+

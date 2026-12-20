@@ -1,0 +1,24 @@
+{# Single-series horizontal bar chart. One hue, values labelled in text ink,
+   hover tooltip per bar, and a data table behind a <details> toggle. #}
+{% macro hbar(items, label_key, value_key, fmt="{:,.0f}", unit="", tip_extra=None, caption="") %}
+  {% set maxv = (items | map(attribute=value_key) | max) if items else 1 %}
+  <div class="hbar" role="img" aria-label="{{ caption }}">
+    {% for it in items %}
+      {% set v = it[value_key] %}
+      <div class="row">
+        <div class="lab" title="{{ it[label_key] }}">{{ it[label_key] }}</div>
+        <div class="track" data-tip="{{ it[label_key] }}: {{ fmt.format(v) }}{{ unit }}{% if tip_extra %} · {{ tip_extra(it) }}{% endif %}">
+          <div class="fill" style="width: {{ (100 * v / maxv) if maxv else 0 }}%"></div>
+        </div>
+        <div class="val">{{ fmt.format(v) }}{{ unit }}</div>
+      </div>
+    {% endfor %}
+  </div>
+  <details><summary>Show as table</summary>
+    <table><thead><tr><th>{{ label_key }}</th><th class="num">{{ value_key }}</th></tr></thead>
+      <tbody>{% for it in items %}<tr><td>{{ it[label_key] }}</td><td class="num">{{ fmt.format(it[value_key]) }}{{ unit }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </details>
+{% endmacro %}
+
+{% macro term(c) %}{% if c.href %}<a href="{{ c.href }}" {% if c.external %}target="_blank" rel="noopener"{% endif %}>{{ c.text }}</a>{% else %}{{ c.text }}{% endif %}{% endmacro %}

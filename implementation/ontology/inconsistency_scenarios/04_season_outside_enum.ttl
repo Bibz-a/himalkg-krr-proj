@@ -1,0 +1,15 @@
+@prefix hkg: <http://himalkg.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix exp: <http://himalkg.org/resource/expedition/> .
+
+# Scenario 4 - closed enumeration.
+# Season == {Spring, Summer, Autumn, Winter} and the four are AllDifferent.
+# The range of inSeason is Season, so "Monsoon" must be a Season, i.e. equal to one
+# of the four. But it is declared different from all of them.
+# A fresh expedition is used, so the functionality of inSeason plays no part:
+# the contradiction comes from the enumeration alone.
+# Expected: ontology INCONSISTENT.
+hkg:Monsoon a owl:NamedIndividual ;
+    owl:differentFrom hkg:Spring , hkg:Summer , hkg:Autumn , hkg:Winter .
+exp:TEST-MONSOON a owl:NamedIndividual , hkg:Expedition ;
+    hkg:inSeason hkg:Monsoon .

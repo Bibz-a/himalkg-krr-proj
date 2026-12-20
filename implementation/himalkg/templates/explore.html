@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Graph explorer{% endblock %}
+{% block head %}
+<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+{% endblock %}
+{% block content %}
+<h1>Graph explorer</h1>
+<p class="sub">The neighbourhood of a resource: outgoing and incoming links. Double-click a node to expand it;
+  click a node to open its page in the side list. Starting points:
+  <a href="?uri=http://himalkg.org/resource/peak/EVER">Everest</a> ·
+  <a href="?uri=http://himalkg.org/resource/expedition/ANN115101">ANN115101</a> ·
+  <a href="?uri=http://himalkg.org/resource/person/kenton-edward-cool-1973">Kenton Cool</a> ·
+  <a href="?uri=http://himalkg.org/ontology%23Fall">death cause: Fall</a></p>
+<form class="filters" method="get">
+  <input type="text" name="uri" value="{{ uri }}" style="width:560px">
+  <button type="submit">Show</button>
+  <span class="muted" id="status"></span>
+</form>
+<div id="network" role="img" aria-label="Graph of the resource and its neighbours"></div>
+<p class="muted" style="font-size:13px">Legend: dark node = focus; blue = HimalKG resources; outlined = classes;
+  grey boxes = literal values; dashed = external (Wikidata / DBpedia). Hover or click a node to label its links. <span id="selected"></span></p>
+<noscript><p class="err">The graph view needs JavaScript and access to unpkg.com for the vis-network library.</p></noscript>
+<script>
+(function () {
+  const status = document.getElementById("status");
+  if (typeof vis === "undefined") {
+    status.textContent = "vis-network could not be loaded (offline?).";
+    return;
+  }
+  const css = getComputedStyle(document.documentElement);
+  const accent = css.getPropertyValue("--accent").trim(), text = css.getPropertyValue("--text-primary").trim(),
+        muted = css.getPropertyValue("--text-secondary").trim(), surface = css.getPropertyValue("--surface-1").trim();
+  const nodes = new vis.DataSet(), edges = new vis.DataSet();
+  const styles = {
+    center:   {color: {background: text, border: text}, font: {color: surface}, shape: "box"},
+    resource: {color: {background: accent, border: accent}, font: {color: "#fff"}, shape: "box"},
+    type:     {color: {background: surface, border: accent}, font: {color: text}, shape: "ellipse"},
+    literal:  {color: {background: surface, border: muted}, font: {color: muted, size: 12}, shape: "box"},
+    external: {color: {background: surface, border: muted}, font: {color: text}, shape: "box", shapeProperties: {borderDashes: [4, 3]}},
+  };
+  const network = new vis.Network(document.getElementById("network"), {nodes, edges}, {
+    physics: {stabilization: {iterations: 200}, barnesHut: {springLength: 190, gravitationalConstant: -6000, avoidOverlap: 0.6}},
+    edges: {arrows: "to", font: {size: 10, color: muted, strokeWidth: 0, align: "middle"}, color: {color: muted}, width: 1, smooth: {type: "continuous"}},
+    nodes: {margin: 8, widthConstraint: {maximum: 200}},
+    interaction: {hover: true},
+  });
+  function load(uri) {
+    status.textContent = "loading…";
+    fetch("/api/neighbourhood?uri=" + encodeURIComponent(uri)).then(r => r.json()).then(data => {
+      data.nodes.forEach(n => {
+        if (!nodes.get(n.id)) nodes.add({id: n.id, label: n.label, title: n.id, href: n.href, ...styles[n.group]});
+      });
+      data.edges.forEach(e => {
+        const id = e.from + "|" + e.label + "|" + e.to;
+        if (!edges.get(id)) edges.add({id, from: e.from, to: e.to, pred: e.label, title: e.label});
+      });
+      status.textContent = nodes.length + " nodes, " + edges.length + " edges";
+      network.once("stabilizationIterationsDone", () => network.fit({animation: {duration: 300}}));
+      network.stabilize(200);
+    }).catch(() => status.textContent = "failed to load " + uri);
+  }
+  // Edge labels only for the hovered / selected node's edges: drawing all of them at once is unreadable.
+  let pinned = null;
+  function showLabels(nodeId) {
+    const touching = new Set(nodeId ? network.getConnectedEdges(nodeId) : []);
+    edges.update(edges.get().map(e => ({id: e.id, label: touching.has(e.id) ? e.pred : ""})));
+  }
+  network.on("hoverNode", p => showLabels(p.node));
+  network.on("blurNode", () => showLabels(pinned));
+  network.on("hoverEdge", p => edges.update({id: p.edge, label: edges.get(p.edge).pred}));
+  network.on("blurEdge", () => showLabels(pinned));
+  network.on("doubleClick", p => { if (p.nodes.length && /^https?:/.test(p.nodes[0])) load(p.nodes[0]); });
+  network.on("click", p => {
+    const sel = document.getElementById("selected");
+    pinned = p.nodes.length ? p.nodes[0] : null;
+    showLabels(pinned);
+    if (!p.nodes.length) { sel.textContent = ""; return; }
+    const n = nodes.get(p.nodes[0]);
+    sel.innerHTML = n.href ? 'Selected: <a href="' + n.href + '">' + n.label + "</a>" :
+      (/^https?:/.test(n.id) ? 'Selected: <a target="_blank" rel="noopener" href="' + n.id + '">' + n.label + "</a>" : "Selected: " + n.label);
+  });
+  load({{ uri|tojson }});
+})();
+</script>
+{% endblock %}

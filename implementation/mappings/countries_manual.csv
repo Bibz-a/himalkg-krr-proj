@@ -1,0 +1,19 @@
+label,wikidata,note
+USA,Q30,abbreviation -> United States
+UK,Q145,abbreviation -> United Kingdom
+S Korea,Q884,abbreviation -> South Korea
+S Africa,Q258,abbreviation -> South Africa
+UAE,Q878,abbreviation -> United Arab Emirates
+Macedonia,Q221,former name -> North Macedonia
+Bosnia-Herzegovina,Q225,spelling -> Bosnia and Herzegovina
+Kyrgyz Republic,Q813,official name -> Kyrgyzstan
+Palestine,Q219060,State of Palestine (partially recognised)
+Taiwan,Q865,label would also match Republic of China variants
+Kosovo,Q1246,partially recognised state
+Netherlands,Q55,country (not Kingdom of the Netherlands Q29999)
+Denmark,Q35,country (not Danish Realm Q756617)
+China,Q148,People's Republic of China (not Republic of China)
+Georgia,Q230,country in the Caucasus (not the U.S. state)
+Ireland,Q27,Republic of Ireland (not the island)
+Poland,Q36,current state (not Polish-Lithuanian Commonwealth Q172107)
+Russia,Q159,current state (not Russian Empire Q34266)
