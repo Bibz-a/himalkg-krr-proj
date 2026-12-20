@@ -254,7 +254,7 @@ handling.
   independently of the converter. All 14 match: 1,443 expeditions, 16,155 memberships,
   9,903 summits, 118 deaths, 485 oxygenless summits, 976 successful, 88 fatal, 16
   eight-thousanders, ...
-* **Integrity:** 12 closed-world checks that OWL cannot enforce under the open-world
+* **Integrity:** 13 closed-world checks that OWL cannot enforce under the open-world
   assumption. Examples: "every membership has exactly one role class", "hasMembership and
   membershipOf are exact inverses", "every death has a cause from the enumeration". Each one
   has **0 violations**.
