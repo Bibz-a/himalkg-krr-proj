@@ -4,13 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}HimalKG{% endblock %} · HimalKG</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 28 L12 10 L16 16 L21 7 L30 28 Z' fill='%231d3557'/%3E%3Cpath d='M18.6 11.4 L21 7 L23.4 11.4 L21.8 10.6 L20.2 11.6 Z M10.3 13 L12 10 L13.7 13 L12.4 12.4 Z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   {% block head %}{% endblock %}
 </head>
 <body>
-<header>
+<header class="sky{% block header_class %}{% endblock %}">
+  {# Lung ta: the five prayer-flag colours, sky / cloud / fire / water / earth. Decorative. #}
+  <div class="flags" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="bar">
-    <a class="brand" href="/">HimalKG<span>Himalayan expeditions risk explorer</span></a>
+    <a class="brand" href="/" aria-label="HimalKG home">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M2 28 L12 10 L16 16 L21 7 L30 28 Z" fill="currentColor" opacity=".9"/>
+        <path d="M18.6 11.4 L21 7 L23.4 11.4 L21.8 10.6 L20.2 11.6 Z M10.3 13 L12 10 L13.7 13 L12.4 12.4 Z" fill="#fff"/>
+      </svg>
+      HimalKG<span>Himalayan expeditions risk explorer</span>
+    </a>
     <nav>
       {% set p = request.path %}
       <a href="/" class="{{ 'active' if p == '/' }}">Dashboard</a>
@@ -22,9 +31,17 @@
       <a href="/sparql" class="{{ 'active' if p.startswith('/sparql') }}">SPARQL</a>
     </nav>
   </div>
+  {% block hero %}{% endblock %}
+  {# Ridgeline: a far snow-capped range, then the near ridge in the page colour so the header melts into the page. #}
+  <svg class="ridge" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+    <path class="far" d="M0 90 L0 62 L70 40 L120 52 L190 18 L240 38 L300 30 L360 50 L430 12 L475 34 L520 26 L585 48 L650 6 L700 30 L760 22 L820 44 L880 16 L930 36 L990 28 L1050 46 L1110 20 L1160 38 L1200 32 L1200 90 Z"/>
+    <path class="snow" d="M190 18 L172 25 L184 24 L192 29 L201 23 L212 26 Z M430 12 L413 20 L426 19 L433 25 L441 19 L452 22 Z M650 6 L630 15 L644 14 L652 21 L661 14 L674 17 Z M880 16 L864 23 L876 22 L883 28 L891 22 L901 25 Z M1110 20 L1095 27 L1106 26 L1113 31 L1120 26 L1130 28 Z"/>
+    <path class="near" d="M0 90 L0 74 L90 58 L170 70 L260 52 L340 68 L420 60 L520 76 L610 56 L700 70 L800 58 L880 72 L980 54 L1060 68 L1140 60 L1200 66 L1200 90 Z"/>
+  </svg>
 </header>
 <main>{% block content %}{% endblock %}</main>
 <footer>
+  <div class="flags small" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   Data: Himalayan Database (Kaggle export, CC0), eight-thousanders in Nepal 2015–2024, linked to Wikidata and DBpedia.
   Back end: {{ backend_name }}. Canonical URIs live under <code>{{ canonical_base }}</code> and are served here under <code>/resource/</code>.
 </footer>

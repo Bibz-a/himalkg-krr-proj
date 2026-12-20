@@ -1,10 +1,16 @@
 {% extends "base.html" %}
 {% from "_macros.html" import hbar %}
 {% block title %}Dashboard{% endblock %}
+{% block header_class %} tall{% endblock %}
+{% block hero %}
+<div class="hero">
+  <p class="eyebrow">8,000 m and above · Nepal · 2015–2024</p>
+  <h1>Risk on Nepal's eight-thousanders</h1>
+  <p>Every number on this page is a live SPARQL query over the knowledge graph. Success and fatality
+    come from classes inferred by the OWL reasoner, not from columns in the source tables.</p>
+</div>
+{% endblock %}
 {% block content %}
-<h1>Risk on Nepal's eight-thousanders, 2015–2024</h1>
-<p class="sub">Every number on this page is a live SPARQL query over the knowledge graph. Success and fatality
-  come from classes inferred by the OWL reasoner, not from columns in the source tables.</p>
 
 <div class="kpis">
   <div class="kpi"><div class="v">{{ "{:,}".format(d.kpi.exp) }}</div><div class="l">expeditions</div></div>
