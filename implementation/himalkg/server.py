@@ -249,7 +249,9 @@ def create_app(endpoint: str | None = None) -> Flask:
         """Per-agency counts. Four flat GROUP BY queries joined in Python: a single query with
         several OPTIONAL/sub-select aggregates is fine on GraphDB but takes minutes in rdflib,
         which re-evaluates sub-selects once per outer solution."""
-        season_filter = f"?e hkg:inSeason hkg:{season} ." if season else ""
+        # a FILTER, not a constant object: with "?e hkg:inSeason hkg:Spring" and "?m hkg:summited true"
+        # rdflib starts from both constants and builds their cross product (over a minute)
+        season_filter = f"?e hkg:inSeason ?s . FILTER(?s = hkg:{season})" if season else ""
         def counts(pattern: str, var: str = "?e") -> dict:
             _, rows = backend.select(PFX + f"""
                 SELECT ?a (COUNT(DISTINCT {var}) AS ?n)
